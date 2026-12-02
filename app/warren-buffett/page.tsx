@@ -216,14 +216,15 @@ export default async function WarrenBuffettPage() {
       );
     } else {
       econovaHistory = (data ?? [])
-        .map((row) => ({
-          date: row.recorded_at,
-          value: Number(row.net_worth_billions),
-        }))
-        .filter(
-          (item) =>
-            item.date && Number.isFinite(item.value)
-        );
+  .map((row) => ({
+    date: row.recorded_at,
+    value: Number(row.net_worth_billions),
+  }))
+  .filter(
+    (item) =>
+      item.date && Number.isFinite(item.value)
+  )
+  .reverse();
     }
   }
 
