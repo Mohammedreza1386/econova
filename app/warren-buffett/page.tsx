@@ -574,5 +574,78 @@ export default async function WarrenBuffettPage() {
                 </p>
                 <div>
                   <h3 className="font-bold">{item.titleFa}</h3>
+                  
+                    {item.descriptionFa}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* LEGACY */}
+        <section className="mt-14" id="legacy">
+          <SectionTitle
+            eyebrow="ECONOMIC LEGACY"
+            title="میراث اقتصادی وارن بافت"
+          />
+          <div className="rounded-3xl border border-[#b9f27c]/20 bg-gradient-to-br from-[#172219] to-[#0b0f0c] p-6 md:p-9">
+            <div className="grid gap-4 md:grid-cols-2">
+              {person.legacyFa.map((item, index) => (
+                <div key={index} className="flex gap-3 rounded-xl border border-white/10 bg-black/20 p-4">
+                  <span className="text-lg text-[#b9f27c]">✦</span>
+                  <p className="text-sm leading-7 text-white/75">{item}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* SOURCES */}
+        <section className="mt-14">
+          <SectionTitle
+            eyebrow="DOCUMENTS & SOURCES"
+            title="اسناد و منابع"
+            subtitle="منابعی برای مطالعه بیشتر درباره زندگی و میراث وارن بافت."
+          />
+          <div className="grid gap-3 md:grid-cols-2">
+            {person.sources.map((source) => (
+              <a
+                key={source.url}
+                href={source.url}
+                target="_blank"
+                rel="noreferrer"
+                className="group flex items-center justify-between gap-4 rounded-xl border border-white/10 bg-white/[0.025] p-4 transition hover:border-[#b9f27c]/40"
+              >
+                <span className="text-sm text-white/70 group-hover:text-white">
+                  {source.labelFa}
+                </span>
+                <span className="shrink-0 text-[#b9f27c]">↗</span>
+              </a>
+            ))}
+          </div>
+        </section>
+
+        {/* FOOTER */}
+        <footer className="mt-16 border-t border-white/10 pt-7 text-center">
+          <p className="text-sm font-bold tracking-[0.25em] text-[#b9f27c]">ECONOVA</p>
+          <p className="mt-3 text-xs text-white/40">
+            Independent Wealth & Economic History Archive
+          </p>
+          <p className="mt-2 text-xs text-white/30">
+            صفحه اختصاصی وارن بافت · آرشیو ویژه اکونوا
+          </p>
+          <a
+            href="/historical-billionaires"
+            className="mt-5 inline-block text-xs text-white/50 hover:text-[#b9f27c]"
+          >
+            بازگشت به آرشیو تاریخی میلیاردرها
+          </a>
+        </footer>
+      </div>
+    </main>
+  );
+}
+
                   <p className="mt-2 text-sm leading-7 text-white/55">
    
