@@ -46,7 +46,7 @@ async function getTopBillionaires(): Promise<Billionaire[]> {
     );
 
     url.searchParams.set("order", "rank.asc");
-    url.searchParams.set("limit", "25");
+    url.searchParams.set("limit", "1000");
 
     const response = await fetch(url.toString(), {
       headers: {
@@ -61,7 +61,18 @@ async function getTopBillionaires(): Promise<Billionaire[]> {
       return [];
     }
 
-    return (await response.json()) as Billionaire[];
+    const allPeople = (await response.json()) as Billionaire[];
+
+    return allPeople
+      .filter(
+        (person) =>
+          !/warren\s+buffett/i.test(person.name || "")
+      )
+      .slice(0, 25)
+      .map((person, index) => ({
+        ...person,
+        rank: index + 1,
+      }));
   } catch (error) {
     console.error("Econova fetch failed:", error);
     return [];
