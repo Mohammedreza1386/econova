@@ -279,11 +279,11 @@ export default async function WarrenBuffettPage() {
           </a>
 
           <a
-            href="/historical-billionaires"
-            className="text-xs text-white/55 transition hover:text-[#b9f27c]"
-          >
-            آرشیو تاریخی میلیاردرها ↗
-          </a>
+  href="/historical-billionaires/warren-buffett"
+  className="text-xs text-white/55 transition hover:text-[#b9f27c]"
+>
+  پرونده تاریخی وارن بافت در آرشیو Econova ↗
+</a>
         </div>
 
         {/* HERO */}
