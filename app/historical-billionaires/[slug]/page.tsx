@@ -65,6 +65,213 @@ function formatDate(value: string, locale: string) {
   }).format(date);
 }
 
+function WealthChart({
+  data,
+}: {
+  data: {
+    year: string;
+    valueUsdBillions: number;
+    basis: string;
+    basisFa: string;
+    sourceLabel: string;
+    sourceUrl: string;
+  }[];
+}) {
+  if (!data || data.length === 0) {
+    return (
+      <div className="rounded-2xl border border-white/10 bg-[#0d120e] p-6">
+        <p dir="rtl" className="text-gray-400">
+          هنوز داده مستندی برای نمایش نمودار ثبت نشده است.
+        </p>
+      </div>
+    );
+  }
+
+  const width = 900;
+  const height = 340;
+  const paddingLeft = 65;
+  const paddingRight = 35;
+  const paddingTop = 35;
+  const paddingBottom = 55;
+
+  const values = data.map((item) => item.valueUsdBillions);
+  const minValue = Math.min(...values);
+  const maxValue = Math.max(...values);
+  const range = Math.max(maxValue - minValue, 1);
+  const chartMin = Math.max(0, minValue - range * 0.2);
+  const chartMax = maxValue + range * 0.2;
+
+  const x = (index: number) =>
+    paddingLeft +
+    (index / Math.max(data.length - 1, 1)) *
+      (width - paddingLeft - paddingRight);
+
+  const y = (value: number) =>
+    height -
+    paddingBottom -
+    ((value - chartMin) / (chartMax - chartMin)) *
+      (height - paddingTop - paddingBottom);
+
+  const points = data
+    .map((item, index) => `${x(index)},${y(item.valueUsdBillions)}`)
+    .join(" ");
+
+  const areaPoints = [
+    `${x(0)},${height - paddingBottom}`,
+    ...data.map(
+      (item, index) => `${x(index)},${y(item.valueUsdBillions)}`
+    ),
+    `${x(data.length - 1)},${height - paddingBottom}`,
+  ].join(" ");
+
+  const gridValues = Array.from({ length: 5 }, (_, index) => {
+    return chartMin + ((chartMax - chartMin) * index) / 4;
+  });
+
+  return (
+    <div className="rounded-3xl border border-white/10 bg-gradient-to-br from-[#142017] via-[#0d120e] to-[#080b09] p-4 md:p-8">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <p className="text-xs tracking-[0.2em] text-[#b9f27c]">
+            ECONOVA WEALTH DATA
+          </p>
+          <h3 className="mt-2 text-xl font-bold">
+            Historical Net Worth
+          </h3>
+          <p dir="rtl" className="mt-1 text-sm text-gray-400">
+            مسیر برآورد سالانه ثروت وارن بافت
+          </p>
+        </div>
+
+        <span className="rounded-full border border-[#b9f27c]/30 px-4 py-2 text-xs text-[#b9f27c]">
+          USD · Billions
+        </span>
+      </div>
+
+      <div className="w-full overflow-x-auto">
+        <svg
+          viewBox={`0 0 ${width} ${height}`}
+          role="img"
+          aria-label="Warren Buffett historical annual estimated wealth chart"
+          className="min-w-[600px] w-full"
+        >
+          {gridValues.map((value, index) => {
+            const lineY = y(value);
+
+            return (
+              <g key={index}>
+                <line
+                  x1={paddingLeft}
+                  x2={width - paddingRight}
+                  y1={lineY}
+                  y2={lineY}
+                  stroke="rgba(255,255,255,0.12)"
+                  strokeDasharray="5 6"
+                />
+                <text
+                  x={paddingLeft - 12}
+                  y={lineY + 4}
+                  fill="#8b938d"
+                  fontSize="12"
+                  textAnchor="end"
+                >
+                  {Math.round(value)}
+                </text>
+              </g>
+            );
+          })}
+
+          <polygon
+            points={areaPoints}
+            fill="rgba(185,242,124,0.10)"
+          />
+
+          <polyline
+            points={points}
+            fill="none"
+            stroke="#b9f27c"
+            strokeWidth="4"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+
+          {data.map((item, index) => (
+            <g key={item.year}>
+              <circle
+                cx={x(index)}
+                cy={y(item.valueUsdBillions)}
+                r="7"
+                fill="#b9f27c"
+                stroke="#101810"
+                strokeWidth="3"
+              />
+
+              <text
+                x={x(index)}
+                y={y(item.valueUsdBillions) - 17}
+                fill="#ffffff"
+                fontSize="13"
+                fontWeight="bold"
+                textAnchor="middle"
+              >
+                ${item.valueUsdBillions}B
+              </text>
+
+              <text
+                x={x(index)}
+                y={height - 20}
+                fill="#b9f27c"
+                fontSize="13"
+                textAnchor="middle"
+              >
+                {item.year}
+              </text>
+            </g>
+          ))}
+        </svg>
+      </div>
+
+      <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {data.map((item) => (
+          <div
+            key={item.year}
+            className="rounded-xl border border-white/10 bg-black/20 p-4"
+          >
+            <p className="text-xs text-gray-500">{item.year}</p>
+            <p className="mt-2 text-2xl font-bold text-[#b9f27c]">
+              ${item.valueUsdBillions}B
+            </p>
+            <p dir="rtl" className="mt-2 text-xs text-gray-400">
+              {item.basisFa}
+            </p>
+            <a
+              href={item.sourceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3 inline-block text-xs text-[#b9f27c] hover:underline"
+            >
+              {item.sourceLabel} ↗
+            </a>
+          </div>
+        ))}
+      </div>
+
+      <div className="mt-6 rounded-xl border border-[#b9f27c]/20 bg-[#b9f27c]/5 p-4">
+        <p dir="rtl" className="text-xs leading-7 text-gray-400">
+          این ارقام برآوردهای سالانه‌اند و ممکن است با توجه به تاریخ
+          ارزیابی، روش محاسبه و منبع تفاوت داشته باشند. این نمودار
+          ارزش لحظه‌ای دارایی‌ها یا ارزش قطعی دارایی هنگام درگذشت را
+          نشان نمی‌دهد.
+        </p>
+        <p className="mt-2 text-xs leading-6 text-gray-500">
+          Figures are annual estimates, not real-time valuations or
+          confirmed estate values.
+        </p>
+      </div>
+    </div>
+  );
+}
+
 export default async function HistoricalBillionaireProfile({
   params,
 }: PageProps) {
@@ -115,7 +322,6 @@ export default async function HistoricalBillionaireProfile({
           </span>
         </div>
 
-        {/* Profile Hero */}
         <section className="mb-12 overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-[#17251a] via-[#0d120e] to-[#080b09]">
           <div className="grid md:grid-cols-[320px_1fr]">
             <div className="relative min-h-[350px] bg-[#17251a] md:min-h-[440px]">
@@ -133,7 +339,6 @@ export default async function HistoricalBillionaireProfile({
                 <p className="text-xs text-gray-300">
                   {person.imageCredit}
                 </p>
-
                 <a
                   href={person.imageCreditUrl}
                   target="_blank"
@@ -170,15 +375,12 @@ export default async function HistoricalBillionaireProfile({
                 <span className="rounded-full border border-white/10 px-4 py-2 text-sm text-gray-300">
                   {person.nationality}
                 </span>
-
                 <span dir="rtl" className="rounded-full border border-white/10 px-4 py-2 text-sm text-gray-300">
                   {person.nationalityFa}
                 </span>
-
                 <span className="rounded-full border border-white/10 px-4 py-2 text-sm text-gray-300">
                   {person.company}
                 </span>
-
                 <span dir="rtl" className="rounded-full border border-white/10 px-4 py-2 text-sm text-gray-300">
                   {person.companyFa}
                 </span>
@@ -187,31 +389,25 @@ export default async function HistoricalBillionaireProfile({
           </div>
         </section>
 
-        {/* Biography */}
         <section className="mb-12">
           <h2 className="mb-5 text-2xl font-bold">
             زندگی‌نامه | Biography
           </h2>
-
           <div className="rounded-2xl border border-white/10 bg-[#0d120e] p-6 md:p-8">
             <p dir="rtl" className="text-base leading-9 text-gray-200">
               {person.summaryFa}
             </p>
-
             <div className="my-6 border-t border-white/10" />
-
             <p className="text-sm leading-8 text-gray-400">
               {person.summary}
             </p>
           </div>
         </section>
 
-        {/* Life Overview */}
         <section className="mb-12">
           <h2 className="mb-5 text-2xl font-bold">
             اطلاعات زندگی | Life Overview
           </h2>
-
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <div className="rounded-2xl border border-white/10 bg-[#0d120e] p-5">
               <p className="mb-2 text-xs text-gray-500">
@@ -263,7 +459,6 @@ export default async function HistoricalBillionaireProfile({
           </div>
         </section>
 
-        {/* Economic Legacy */}
         <section className="mb-12">
           <h2 className="mb-6 text-2xl font-bold">
             میراث اقتصادی | Economic Legacy
@@ -278,7 +473,6 @@ export default async function HistoricalBillionaireProfile({
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#b9f27c]/10 text-sm font-bold text-[#b9f27c]">
                   {String(index + 1).padStart(2, "0")}
                 </span>
-
                 <p dir="rtl" className="text-sm leading-8 text-gray-200">
                   {item}
                 </p>
@@ -300,7 +494,6 @@ export default async function HistoricalBillionaireProfile({
           </div>
         </section>
 
-        {/* Investment Highlights */}
         <section className="mb-12">
           <h2 className="mb-6 text-2xl font-bold">
             سرمایه‌گذاری‌های شاخص | Major Investments
@@ -315,19 +508,15 @@ export default async function HistoricalBillionaireProfile({
                 <span className="text-sm font-bold text-[#b9f27c]">
                   {item.year}
                 </span>
-
                 <h3 className="mt-3 text-lg font-bold">
                   {item.name}
                 </h3>
-
                 <h4 dir="rtl" className="mt-2 text-base font-semibold text-[#b9f27c]">
                   {item.nameFa}
                 </h4>
-
                 <p dir="rtl" className="mt-4 text-sm leading-8 text-gray-300">
                   {item.descriptionFa}
                 </p>
-
                 <p className="mt-4 border-t border-white/10 pt-4 text-sm leading-7 text-gray-500">
                   {item.description}
                 </p>
@@ -336,7 +525,6 @@ export default async function HistoricalBillionaireProfile({
           </div>
         </section>
 
-        {/* Philanthropy */}
         <section className="mb-12">
           <h2 className="mb-6 text-2xl font-bold">
             فعالیت‌های خیریه | Philanthropy
@@ -351,19 +539,15 @@ export default async function HistoricalBillionaireProfile({
                 <span className="text-sm font-bold text-[#b9f27c]">
                   {item.year}
                 </span>
-
                 <h3 className="mt-2 text-lg font-bold">
                   {item.title}
                 </h3>
-
                 <h4 dir="rtl" className="mt-2 text-base font-semibold text-[#b9f27c]">
                   {item.titleFa}
                 </h4>
-
                 <p dir="rtl" className="mt-4 text-sm leading-8 text-gray-200">
                   {item.descriptionFa}
                 </p>
-
                 <p className="mt-3 text-sm leading-7 text-gray-500">
                   {item.description}
                 </p>
@@ -372,27 +556,22 @@ export default async function HistoricalBillionaireProfile({
           </div>
         </section>
 
-        {/* Wealth Journey */}
         <section className="mb-14">
           <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="mb-2 text-xs font-semibold tracking-[0.25em] text-[#b9f27c]">
                 ECONOMIC HISTORY
               </p>
-
               <h2 className="text-2xl font-bold md:text-3xl">
                 مسیر تاریخی ثروت | Wealth Journey
               </h2>
             </div>
-
             <span className="rounded-full border border-[#b9f27c]/30 px-4 py-2 text-xs text-[#b9f27c]">
               Historical Milestones
             </span>
           </div>
 
           <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-[#142017] via-[#0d120e] to-[#080b09] p-5 md:p-8">
-            <div className="absolute right-0 top-0 h-40 w-40 rounded-full bg-[#b9f27c]/5 blur-3xl" />
-
             <div className="relative mb-8 grid gap-4 sm:grid-cols-3">
               <div className="rounded-2xl border border-white/10 bg-black/20 p-5">
                 <p className="text-xs text-gray-500">Career Begins</p>
@@ -403,7 +582,6 @@ export default async function HistoricalBillionaireProfile({
                   آغاز مسیر حرفه‌ای سرمایه‌گذاری
                 </p>
               </div>
-
               <div className="rounded-2xl border border-white/10 bg-black/20 p-5">
                 <p className="text-xs text-gray-500">Berkshire Era</p>
                 <p className="mt-2 text-2xl font-bold text-[#b9f27c]">
@@ -413,12 +591,11 @@ export default async function HistoricalBillionaireProfile({
                   آغاز دوران برکشایر هاتاوی
                 </p>
               </div>
-
               <div className="rounded-2xl border border-white/10 bg-black/20 p-5">
                 <p className="text-xs text-gray-500">Global Legacy</p>
                 <p className="mt-2 text-2xl font-bold text-[#b9f27c]">
                   2020s
-                </p>
+                                  </p>
                 <p dir="rtl" className="mt-2 text-sm text-gray-400">
                   تثبیت میراث جهانی سرمایه‌گذاری
                 </p>
@@ -429,7 +606,6 @@ export default async function HistoricalBillionaireProfile({
               <h3 className="text-lg font-bold text-white">
                 Key Wealth Milestones
               </h3>
-
               <p dir="rtl" className="mt-2 text-sm leading-7 text-gray-400">
                 نقاط عطف مهم در مسیر شکل‌گیری و توسعه ثروت وارن بافت
               </p>
@@ -441,36 +617,25 @@ export default async function HistoricalBillionaireProfile({
               {person.wealthJourney.map((item, index) => (
                 <article
                   key={`${item.year}-${index}`}
-                  className="relative rounded-2xl border border-white/10 bg-[#080d09]/80 p-5 pl-5 transition hover:border-[#b9f27c]/40 md:p-6"
+                  className="relative rounded-2xl border border-white/10 bg-[#080d09]/80 p-5 transition hover:border-[#b9f27c]/40 md:p-6"
                 >
                   <div className="flex items-start gap-4">
                     <div className="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#b9f27c]/50 bg-[#17251a] text-xs font-bold text-[#b9f27c]">
                       {String(index + 1).padStart(2, "0")}
                     </div>
-
                     <div className="min-w-0 flex-1">
-                      <div className="flex flex-wrap items-center gap-3">
-                        <span className="rounded-lg bg-[#b9f27c]/10 px-3 py-1 text-sm font-bold text-[#b9f27c]">
-                          {item.year}
-                        </span>
-
-                        <span className="text-xs text-gray-500">
-                          HISTORICAL MILESTONE
-                        </span>
-                      </div>
-
+                      <span className="rounded-lg bg-[#b9f27c]/10 px-3 py-1 text-sm font-bold text-[#b9f27c]">
+                        {item.year}
+                      </span>
                       <h3 className="mt-4 text-lg font-bold text-white">
                         {item.title}
                       </h3>
-
                       <h4 dir="rtl" className="mt-2 text-base font-semibold text-[#b9f27c]">
                         {item.titleFa}
                       </h4>
-
                       <p dir="rtl" className="mt-4 text-sm leading-8 text-gray-300">
                         {item.descriptionFa}
                       </p>
-
                       <p className="mt-3 border-t border-white/10 pt-3 text-sm leading-7 text-gray-500">
                         {item.description}
                       </p>
@@ -479,14 +644,26 @@ export default async function HistoricalBillionaireProfile({
                 </article>
               ))}
             </div>
-
-            <p dir="rtl" className="mt-7 rounded-xl border border-[#b9f27c]/20 bg-[#b9f27c]/5 p-4 text-xs leading-7 text-gray-400">
-              این نمودار نقاط عطف تاریخی را نمایش می‌دهد و نمودار عددی ارزش خالص دارایی‌ها نیست. برای نمایش ارقام ثروت، به داده‌های مستند و تاریخ‌دار نیاز داریم.
-            </p>
           </div>
         </section>
 
-        {/* Timeline */}
+        {/* New numerical wealth chart */}
+        <section className="mb-14">
+          <div className="mb-6">
+            <p className="mb-2 text-xs font-semibold tracking-[0.25em] text-[#b9f27c]">
+              HISTORICAL WEALTH ANALYSIS
+            </p>
+            <h2 className="text-2xl font-bold md:text-3xl">
+              نمودار ثروت تاریخی | Historical Wealth Chart
+            </h2>
+            <p dir="rtl" className="mt-3 text-sm leading-8 text-gray-400">
+              برآوردهای سالانه ارزش خالص دارایی وارن بافت به میلیارد دلار آمریکا.
+            </p>
+          </div>
+
+          <WealthChart data={person.wealthHistory} />
+        </section>
+
         <section className="mb-12">
           <h2 className="mb-6 text-2xl font-bold">
             خط زمانی زندگی | Historical Timeline
@@ -502,20 +679,16 @@ export default async function HistoricalBillionaireProfile({
                   <span className="rounded-lg bg-[#b9f27c]/10 px-3 py-1 text-sm font-bold text-[#b9f27c]">
                     {event.date}
                   </span>
-
                   <h3 className="text-lg font-semibold">
                     {event.title}
                   </h3>
                 </div>
-
                 <h4 dir="rtl" className="mb-3 text-lg font-semibold text-[#b9f27c]">
                   {event.titleFa}
                 </h4>
-
                 <p dir="rtl" className="text-sm leading-8 text-gray-300">
                   {event.descriptionFa}
                 </p>
-
                 <p className="mt-3 border-t border-white/10 pt-3 text-sm leading-7 text-gray-500">
                   {event.description}
                 </p>
@@ -524,7 +697,6 @@ export default async function HistoricalBillionaireProfile({
           </div>
         </section>
 
-        {/* Sources */}
         <section className="mb-12">
           <h2 className="mb-5 text-2xl font-bold">
             منابع تاریخی | Historical Sources
@@ -557,10 +729,10 @@ export default async function HistoricalBillionaireProfile({
               research purposes. Wealth estimates and estate valuations
               require separate dated documentation.
             </p>
-                      </div>
+          </div>
         </section>
       </div>
     </main>
   );
 }
-          
+           
