@@ -362,6 +362,21 @@ export const historicalBillionaires: HistoricalBillionaire[] = [
     ],
 
     sources: [
+            {
+        label: "Berkshire Hathaway - Chairman Emeritus Announcement",
+        labelFa: "اطلاعیه رسمی انتقال به جایگاه رئیس بازنشسته هیئت‌مدیره",
+        url: "https://www.berkshirehathaway.com/news/sep1826.pdf"
+      },
+      {
+        label: "Berkshire Hathaway - November 2026 Share Donations",
+        labelFa: "اطلاعیه رسمی اهدای سهام در نوامبر ۲۰۲۶",
+        url: "https://www.berkshirehathaway.com/news/nov1626.pdf"
+      },
+      {
+        label: "Berkshire Hathaway - Warren Buffett Passing Announcement",
+        labelFa: "اطلاعیه رسمی درگذشت وارن بافت",
+        url: "https://www.berkshirehathaway.com/news/dec0126.pdf"
+      },
       {
         label: "Berkshire Hathaway",
         labelFa: "وب‌سایت رسمی برکشایر هاتاوی",
