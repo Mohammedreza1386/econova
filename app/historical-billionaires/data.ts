@@ -54,6 +54,14 @@ export type HistoricalBillionaire = {
     sourceUrl: string;
   }[];
 
+  econovaRankHistory: {
+    year: string;
+    rank: number | null;
+    netWorthBillions: number | null;
+    recordedAt: string | null;
+    noteFa: string;
+  }[];
+
   timeline: {
     date: string;
     title: string;
@@ -89,7 +97,6 @@ export const historicalBillionaires: HistoricalBillionaire[] = [
 
     imageUrl:
       "https://commons.wikimedia.org/wiki/Special:FilePath/Warren_Buffett_in_2010.jpg",
-
     imageAlt: "Warren Buffett",
     imageCredit: "Wikimedia Commons / Public Domain",
     imageCreditUrl:
@@ -299,6 +306,44 @@ export const historicalBillionaires: HistoricalBillionaire[] = [
         basisFa: "برآورد سالانه ثروت",
         sourceLabel: "Forbes Billionaires",
         sourceUrl: "https://www.forbes.com/billionaires/"
+      }
+    ],
+
+    econovaRankHistory: [
+      {
+        year: "2022",
+        rank: null,
+        netWorthBillions: null,
+        recordedAt: null,
+        noteFa: "داده تاریخی رتبه Econova برای این سال در دسترس نیست."
+      },
+      {
+        year: "2023",
+        rank: null,
+        netWorthBillions: null,
+        recordedAt: null,
+        noteFa: "داده تاریخی رتبه Econova برای این سال در دسترس نیست."
+      },
+      {
+        year: "2024",
+        rank: null,
+        netWorthBillions: null,
+        recordedAt: null,
+        noteFa: "داده تاریخی رتبه Econova برای این سال در دسترس نیست."
+      },
+      {
+        year: "2025",
+        rank: null,
+        netWorthBillions: null,
+        recordedAt: null,
+        noteFa: "داده تاریخی رتبه Econova برای این سال در دسترس نیست."
+      },
+      {
+        year: "2026",
+        rank: 8,
+        netWorthBillions: 159.48,
+        recordedAt: "2026-12-01T21:15:00.279895Z",
+        noteFa: "رتبه محاسبه‌شده از آخرین سوابق هم‌زمان میلیاردرهای Econova در زمان حیات وارن بافت."
       }
     ],
 
