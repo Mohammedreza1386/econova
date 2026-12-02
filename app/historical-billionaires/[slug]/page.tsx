@@ -274,6 +274,250 @@ function WealthChart({
 }
 
 
+function EconovaWealthHistoryChart({
+  data,
+}: {
+  data: {
+    recordedAt: string;
+    valueUsdBillions: number;
+  }[];
+}) {
+  if (!data || data.length === 0) {
+    return (
+      <div className="rounded-2xl border border-white/10 bg-[#0d120e] p-6">
+        <p dir="rtl" className="text-gray-400">
+          سوابق تاریخی ثروت در حال حاضر قابل دریافت نیست.
+        </p>
+      </div>
+    );
+  }
+
+  const width = 1100;
+  const height = 400;
+  const left = 75;
+  const right = 35;
+  const top = 45;
+  const bottom = 65;
+
+  const values = data.map((item) => item.valueUsdBillions);
+  const minValue = Math.min(...values);
+  const maxValue = Math.max(...values);
+  const padding = Math.max((maxValue - minValue) * 0.15, 2);
+
+  const min = minValue - padding;
+  const max = maxValue + padding;
+
+  const x = (index: number) =>
+    left +
+    (index / Math.max(data.length - 1, 1)) *
+      (width - left - right);
+
+  const y = (value: number) =>
+    height -
+    bottom -
+    ((value - min) / (max - min)) *
+      (height - top - bottom);
+
+  const points = data
+    .map(
+      (item, index) =>
+        `${x(index)},${y(item.valueUsdBillions)}`
+    )
+    .join(" ");
+
+  const areaPoints = [
+    `${x(0)},${height - bottom}`,
+    ...data.map(
+      (item, index) =>
+        `${x(index)},${y(item.valueUsdBillions)}`
+    ),
+    `${x(data.length - 1)},${height - bottom}`,
+  ].join(" ");
+
+  const grid = Array.from({ length: 5 }, (_, i) =>
+    min + ((max - min) * i) / 4
+  );
+
+  const formatDate = (value: string) =>
+    new Intl.DateTimeFormat("fa-IR", {
+      dateStyle: "medium",
+      timeStyle: "short",
+      timeZone: "Asia/Tehran",
+    }).format(new Date(value));
+
+  const first = data[0];
+  const last = data[data.length - 1];
+  const highest = data.reduce((a, b) =>
+    a.valueUsdBillions > b.valueUsdBillions ? a : b
+  );
+  const lowest = data.reduce((a, b) =>
+    a.valueUsdBillions < b.valueUsdBillions ? a : b
+  );
+
+  return (
+    <section className="overflow-hidden rounded-3xl border border-[#b9f27c]/20 bg-gradient-to-br from-[#142017] via-[#0d120e] to-[#080b09] p-4 md:p-8">
+
+      <div className="mb-7 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <p className="text-xs font-semibold tracking-[0.2em] text-[#b9f27c]">
+            ECONOVA LIVE ARCHIVE
+          </p>
+
+          <h3 className="mt-2 text-2xl font-bold">
+            Complete Wealth History
+          </h3>
+
+          <p dir="rtl" className="mt-2 text-sm text-gray-400">
+            تاریخچه کامل تغییرات ثروت وارن بافت بر اساس تمام
+            رکوردهای ثبت‌شده در Econova
+          </p>
+        </div>
+
+        <span className="rounded-full border border-[#b9f27c]/30 px-4 py-2 text-sm text-[#b9f27c]">
+          {data.length} Records
+        </span>
+      </div>
+
+      <div className="overflow-x-auto">
+        <svg
+          viewBox={`0 0 ${width} ${height}`}
+          role="img"
+          aria-label="Complete Econova historical wealth chart for Warren Buffett"
+          className="min-w-[760px] w-full"
+        >
+          {grid.map((value, index) => {
+            const lineY = y(value);
+
+            return (
+              <g key={index}>
+                <line
+                  x1={left}
+                  x2={width - right}
+                  y1={lineY}
+                  y2={lineY}
+                  stroke="rgba(255,255,255,0.12)"
+                  strokeDasharray="5 6"
+                />
+
+                <text
+                  x={left - 12}
+                  y={lineY + 4}
+                  fill="#8b938d"
+                  fontSize="13"
+                  textAnchor="end"
+                >
+                  ${value.toFixed(0)}B
+                </text>
+              </g>
+            );
+          })}
+
+          <polygon
+            points={areaPoints}
+            fill="rgba(185,242,124,0.10)"
+          />
+
+          <polyline
+            points={points}
+            fill="none"
+            stroke="#b9f27c"
+            strokeWidth="3.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+
+          {data.map((item, index) => (
+            <circle
+              key={`${item.recordedAt}-${index}`}
+              cx={x(index)}
+              cy={y(item.valueUsdBillions)}
+              r="4"
+              fill="#b9f27c"
+              stroke="#101810"
+              strokeWidth="1.5"
+            >
+              <title>
+                {formatDate(item.recordedAt)} — $
+                {item.valueUsdBillions.toFixed(2)}B
+              </title>
+            </circle>
+          ))}
+
+          <text
+            x={left}
+            y={height - 20}
+            fill="#b9f27c"
+            fontSize="13"
+          >
+            {formatDate(first.recordedAt)}
+          </text>
+
+          <text
+            x={width - right}
+            y={height - 20}
+            fill="#b9f27c"
+            fontSize="13"
+            textAnchor="end"
+          >
+            {formatDate(last.recordedAt)}
+          </text>
+        </svg>
+      </div>
+
+      <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="rounded-2xl border border-white/10 bg-black/20 p-4">
+          <p className="text-xs text-gray-500">First Recorded Value</p>
+          <p className="mt-2 text-xl font-bold text-white">
+            ${first.valueUsdBillions.toFixed(2)}B
+          </p>
+          <p dir="rtl" className="mt-2 text-xs text-gray-500">
+            اولین رکورد
+          </p>
+        </div>
+
+        <div className="rounded-2xl border border-white/10 bg-black/20 p-4">
+          <p className="text-xs text-gray-500">Latest Recorded Value</p>
+          <p className="mt-2 text-xl font-bold text-[#b9f27c]">
+            ${last.valueUsdBillions.toFixed(2)}B
+          </p>
+          <p dir="rtl" className="mt-2 text-xs text-gray-500">
+            آخرین رکورد
+          </p>
+        </div>
+
+        <div className="rounded-2xl border border-white/10 bg-black/20 p-4">
+          <p className="text-xs text-gray-500">Historical High</p>
+          <p className="mt-2 text-xl font-bold text-[#b9f27c]">
+            ${highest.valueUsdBillions.toFixed(2)}B
+          </p>
+          <p dir="rtl" className="mt-2 text-xs text-gray-500">
+            بالاترین مقدار ثبت‌شده
+          </p>
+        </div>
+
+        <div className="rounded-2xl border border-white/10 bg-black/20 p-4">
+          <p className="text-xs text-gray-500">Historical Low</p>
+          <p className="mt-2 text-xl font-bold text-white">
+            ${lowest.valueUsdBillions.toFixed(2)}B
+          </p>
+          <p dir="rtl" className="mt-2 text-xs text-gray-500">
+            پایین‌ترین مقدار ثبت‌شده
+          </p>
+        </div>
+      </div>
+
+      <p dir="rtl" className="mt-6 text-xs leading-7 text-gray-500">
+        هر نقطه نمایانگر یک رکورد مستقل ثبت‌شده در پایگاه داده Econova
+        است؛ حتی اگر چند رکورد در یک روز ثبت شده باشند.
+        این نمودار تاریخچه ثبت‌شده در اکونوا را نشان می‌دهد،
+        نه ارزش‌گذاری مستقل یا تأییدشده دارایی‌ها.
+      </p>
+    </section>
+  );
+}
+
+
+
 function EconovaRankHistory({
   data,
 }: {
