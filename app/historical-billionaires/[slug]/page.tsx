@@ -1056,6 +1056,8 @@ if (supabaseUrl && supabaseAnonKey) {
             </p>
           </div>
 
+          <EconovaWealthHistoryChart data={econovaWealthHistory} />
+
           <WealthChart data={person.wealthHistory} />
           
           <div className="mt-8">
