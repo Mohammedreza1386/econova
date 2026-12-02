@@ -45,6 +45,15 @@ export type HistoricalBillionaire = {
     descriptionFa: string;
   }[];
 
+  wealthHistory: {
+    year: string;
+    valueUsdBillions: number;
+    basis: string;
+    basisFa: string;
+    sourceLabel: string;
+    sourceUrl: string;
+  }[];
+
   timeline: {
     date: string;
     title: string;
@@ -250,14 +259,56 @@ export const historicalBillionaires: HistoricalBillionaire[] = [
       }
     ],
 
+    wealthHistory: [
+      {
+        year: "2022",
+        valueUsdBillions: 118,
+        basis: "Annual wealth estimate",
+        basisFa: "برآورد سالانه ثروت",
+        sourceLabel: "Forbes Billionaires",
+        sourceUrl: "https://www.forbes.com/billionaires/"
+      },
+      {
+        year: "2023",
+        valueUsdBillions: 106,
+        basis: "Annual wealth estimate",
+        basisFa: "برآورد سالانه ثروت",
+        sourceLabel: "Forbes Billionaires",
+        sourceUrl: "https://www.forbes.com/billionaires/"
+      },
+      {
+        year: "2024",
+        valueUsdBillions: 133,
+        basis: "Annual wealth estimate",
+        basisFa: "برآورد سالانه ثروت",
+        sourceLabel: "Forbes Billionaires",
+        sourceUrl: "https://www.forbes.com/billionaires/"
+      },
+      {
+        year: "2025",
+        valueUsdBillions: 154,
+        basis: "Annual wealth estimate",
+        basisFa: "برآورد سالانه ثروت",
+        sourceLabel: "Forbes Billionaires",
+        sourceUrl: "https://www.forbes.com/billionaires/"
+      },
+      {
+        year: "2026",
+        valueUsdBillions: 149,
+        basis: "Annual wealth estimate",
+        basisFa: "برآورد سالانه ثروت",
+        sourceLabel: "Forbes Billionaires",
+        sourceUrl: "https://www.forbes.com/billionaires/"
+      }
+    ],
+
     timeline: [
       {
         date: "1930",
         title: "Birth",
         titleFa: "تولد",
         description: "Born in Omaha, Nebraska, United States.",
-        descriptionFa:
-          "در شهر اوماها، ایالت نبراسکا، ایالات متحده متولد شد."
+        descriptionFa: "در شهر اوماها، ایالت نبراسکا، ایالات متحده متولد شد."
       },
       {
         date: "1951",
@@ -265,63 +316,50 @@ export const historicalBillionaires: HistoricalBillionaire[] = [
         titleFa: "دانشگاه کلمبیا",
         description:
           "Earned a master's degree in economics from Columbia University.",
-        descriptionFa:
-          "مدرک کارشناسی ارشد اقتصاد را از دانشگاه کلمبیا دریافت کرد."
+        descriptionFa: "مدرک کارشناسی ارشد اقتصاد را از دانشگاه کلمبیا دریافت کرد."
       },
       {
         date: "1965",
         title: "Berkshire Hathaway",
         titleFa: "برکشایر هاتاوی",
         description: "Took control of Berkshire Hathaway.",
-        descriptionFa:
-          "کنترل شرکت برکشایر هاتاوی را به دست گرفت."
+        descriptionFa: "کنترل شرکت برکشایر هاتاوی را به دست گرفت."
       },
       {
         date: "1972",
         title: "See's Candies",
         titleFa: "خرید سیز کندیز",
-        description:
-          "Berkshire Hathaway acquired See's Candies.",
-        descriptionFa:
-          "برکشایر هاتاوی شرکت سیز کندیز را خریداری کرد."
+        description: "Berkshire Hathaway acquired See's Candies.",
+        descriptionFa: "برکشایر هاتاوی شرکت سیز کندیز را خریداری کرد."
       },
       {
         date: "1988–1989",
         title: "Coca-Cola investment",
         titleFa: "سرمایه‌گذاری در کوکاکولا",
-        description:
-          "Berkshire Hathaway built a major position in Coca-Cola.",
-        descriptionFa:
-          "برکشایر هاتاوی سرمایه‌گذاری بزرگی در کوکاکولا انجام داد."
+        description: "Berkshire Hathaway built a major position in Coca-Cola.",
+        descriptionFa: "برکشایر هاتاوی سرمایه‌گذاری بزرگی در کوکاکولا انجام داد."
       },
       {
         date: "2006",
         title: "Philanthropic commitment",
         titleFa: "تعهد خیریه",
-        description:
-          "Announced his major charitable giving commitment.",
-        descriptionFa:
-          "تعهد بزرگ خود برای اختصاص بخش عمده ثروت به امور خیریه را اعلام کرد."
+        description: "Announced his major charitable giving commitment.",
+        descriptionFa: "تعهد بزرگ خود برای اختصاص بخش عمده ثروت به امور خیریه را اعلام کرد."
       },
       {
         date: "2010",
         title: "Giving Pledge",
         titleFa: "پیمان بخشش",
-        description:
-          "Helped launch the Giving Pledge.",
-        descriptionFa:
-          "در راه‌اندازی پیمان بخشش نقش داشت."
+        description: "Helped launch the Giving Pledge.",
+        descriptionFa: "در راه‌اندازی پیمان بخشش نقش داشت."
       },
       {
         date: "2021",
         title: "Gates Foundation",
         titleFa: "بنیاد گیتس",
-        description:
-          "Became trustee emeritus of the Gates Foundation.",
-        descriptionFa:
-          "عنوان عضو افتخاری هیئت امنای بنیاد گیتس را دریافت کرد."
+        description: "Became trustee emeritus of the Gates Foundation.",
+        descriptionFa: "عنوان عضو افتخاری هیئت امنای بنیاد گیتس را دریافت کرد."
       },
-     
       {
         date: "September 18, 2026",
         title: "Chairman Emeritus",
@@ -358,11 +396,10 @@ export const historicalBillionaires: HistoricalBillionaire[] = [
         descriptionFa:
           "اکونوا زندگی، تاریخچه سرمایه‌گذاری‌ها و میراث اقتصادی او را در آرشیو تاریخی خود ثبت می‌کند."
       }
-
     ],
 
     sources: [
-            {
+      {
         label: "Berkshire Hathaway - Chairman Emeritus Announcement",
         labelFa: "اطلاعیه رسمی انتقال به جایگاه رئیس بازنشسته هیئت‌مدیره",
         url: "https://www.berkshirehathaway.com/news/sep1826.pdf"
@@ -413,10 +450,14 @@ export const historicalBillionaires: HistoricalBillionaire[] = [
         url: "https://apnews.com/article/5abf803e27827908e2b01ec04329e642"
       },
       {
+        label: "Forbes - Billionaires",
+        labelFa: "فهرست میلیاردرهای فوربز؛ مرجع بررسی برآوردهای سالانه",
+        url: "https://www.forbes.com/billionaires/"
+      },
+      {
         label: "Photo License",
         labelFa: "منبع و مجوز تصویر",
-        url:
-          "https://commons.wikimedia.org/wiki/File:Warren_Buffett_in_2010.jpg"
+        url: "https://commons.wikimedia.org/wiki/File:Warren_Buffett_in_2010.jpg"
       }
     ]
   }
