@@ -207,9 +207,8 @@ export default async function WarrenBuffettPage() {
       .from("billionaire_wealth_history")
       .select("recorded_at, net_worth_billions")
       .ilike("billionaire_name", "%Warren%Buffett%")
-      .order("recorded_at", { ascending: true })
-      .limit(500);
-
+      .order("recorded_at", { ascending: false })
+.limit(500);
     if (error) {
       console.error(
         "Warren Buffett Econova history:",
