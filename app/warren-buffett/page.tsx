@@ -1,4 +1,3 @@
-
 import type { Metadata } from "next";
 import { createClient } from "@supabase/supabase-js";
 import { historicalBillionaires } from "../historical-billionaires/data";
@@ -8,7 +7,7 @@ export const revalidate = 300;
 export const metadata: Metadata = {
   title: "Warren Buffett | The Life & Legacy — Econova",
   description:
-    "Explore the life, investments, wealth history and economic legacy of Warren Buffett in the Econova special archive.",
+    "Explore Warren Buffett's life, investments, wealth history and economic legacy in the Econova special archive.",
   alternates: {
     canonical: "https://econova-nine.vercel.app/warren-buffett",
   },
@@ -44,7 +43,9 @@ function SectionTitle({
       <p className="mb-2 text-xs font-semibold uppercase tracking-[0.25em] text-[#b9f27c]">
         {eyebrow}
       </p>
-      <h2 className="text-2xl font-bold text-white md:text-3xl">{title}</h2>
+      <h2 className="text-2xl font-bold text-white md:text-3xl">
+        {title}
+      </h2>
       {subtitle && (
         <p className="mt-2 max-w-3xl text-sm leading-7 text-white/55">
           {subtitle}
@@ -81,10 +82,12 @@ function WealthChart({
         padding +
         (index / Math.max(values.length - 1, 1)) *
           (width - padding * 2);
+
       const y =
         height -
         padding -
-        ((item.value - min) / range) * (height - padding * 2);
+        ((item.value - min) / range) *
+          (height - padding * 2);
 
       return `${x},${y}`;
     })
@@ -97,11 +100,14 @@ function WealthChart({
     <div>
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p className="text-xs text-white/45">آخرین ثبت در Econova</p>
+          <p className="text-xs text-white/45">
+            آخرین ثبت در Econova
+          </p>
           <p className="mt-1 text-2xl font-bold text-[#b9f27c]">
             {money(last.value)}
           </p>
         </div>
+
         <div className="text-right">
           <p className="text-xs text-white/45">تعداد ثبت‌ها</p>
           <p className="mt-1 text-xl font-semibold text-white">
@@ -121,6 +127,7 @@ function WealthChart({
             const y =
               padding +
               (line / 3) * (height - padding * 2);
+
             return (
               <line
                 key={line}
@@ -157,8 +164,12 @@ function WealthChart({
         </svg>
 
         <div className="mt-2 flex justify-between text-[10px] text-white/40">
-          <span>{new Date(first.date).toLocaleDateString("en-US")}</span>
-          <span>{new Date(last.date).toLocaleDateString("en-US")}</span>
+          <span>
+            {new Date(first.date).toLocaleDateString("en-US")}
+          </span>
+          <span>
+            {new Date(last.date).toLocaleDateString("en-US")}
+          </span>
         </div>
       </div>
 
@@ -183,10 +194,14 @@ export default async function WarrenBuffettPage() {
   let econovaHistory: { date: string; value: number }[] = [];
 
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  const supabaseAnonKey =
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
   if (supabaseUrl && supabaseAnonKey) {
-    const supabase = createClient(supabaseUrl, supabaseAnonKey);
+    const supabase = createClient(
+      supabaseUrl,
+      supabaseAnonKey
+    );
 
     const { data, error } = await supabase
       .from("billionaire_wealth_history")
@@ -196,7 +211,10 @@ export default async function WarrenBuffettPage() {
       .limit(500);
 
     if (error) {
-      console.error("Warren Buffett Econova history:", error.message);
+      console.error(
+        "Warren Buffett Econova history:",
+        error.message
+      );
     } else {
       econovaHistory = (data ?? [])
         .map((row) => ({
@@ -242,7 +260,10 @@ export default async function WarrenBuffettPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+          __html: JSON.stringify(structuredData).replace(
+            /</g,
+            "\\u003c"
+          ),
         }}
       />
 
@@ -275,7 +296,9 @@ export default async function WarrenBuffettPage() {
 
               <h1 className="text-4xl font-black leading-tight md:text-6xl">
                 Warren
-                <span className="block text-[#b9f27c]">Buffett</span>
+                <span className="block text-[#b9f27c]">
+                  Buffett
+                </span>
               </h1>
 
               <h2 className="mt-3 text-xl font-semibold text-white/80">
@@ -297,6 +320,7 @@ export default async function WarrenBuffettPage() {
                 >
                   تاریخچه ثروت در Econova
                 </a>
+
                 <a
                   href="#legacy"
                   className="rounded-xl border border-white/15 px-5 py-3 text-sm text-white/80 transition hover:border-[#b9f27c]/60"
@@ -313,6 +337,7 @@ export default async function WarrenBuffettPage() {
                   alt={person.imageAlt}
                   className="h-[320px] w-full rounded-[20px] object-cover object-top md:h-[430px]"
                 />
+
                 <div className="absolute inset-x-2 bottom-2 rounded-b-[20px] bg-gradient-to-t from-black/90 to-transparent p-5 pt-16">
                   <p className="text-sm font-bold text-white">
                     Warren E. Buffett
@@ -322,6 +347,7 @@ export default async function WarrenBuffettPage() {
                   </p>
                 </div>
               </div>
+
               <p className="mt-3 text-center text-[10px] text-white/35">
                 {person.imageCredit} ·{" "}
                 <a
@@ -365,16 +391,19 @@ export default async function WarrenBuffettPage() {
               key={item.english}
               className="rounded-2xl border border-white/10 bg-white/[0.035] p-4"
             >
-              <p className="text-[10px] text-white/40">{item.english}</p>
+              <p className="text-[10px] text-white/40">
+                {item.english}
+              </p>
               <p className="mt-2 text-lg font-bold text-white">
                 {item.value}
               </p>
-              <p className="mt-1 text-xs text-white/45">{item.label}</p>
+              <p className="mt-1 text-xs text-white/45">
+                {item.label}
+              </p>
             </div>
           ))}
         </section>
-
-        {/* ECONOVA RECORD */}
+                {/* ECONOVA RECORD */}
         <section className="mt-12" id="econova-history">
           <SectionTitle
             eyebrow="ECONOVA RECORD"
@@ -384,23 +413,33 @@ export default async function WarrenBuffettPage() {
 
           <div className="grid gap-4 md:grid-cols-3">
             <div className="rounded-2xl border border-[#b9f27c]/20 bg-[#b9f27c]/[0.07] p-6">
-              <p className="text-xs text-white/50">آخرین ثروت ثبت‌شده</p>
+              <p className="text-xs text-white/50">
+                آخرین ثروت ثبت‌شده
+              </p>
               <p className="mt-3 text-3xl font-black text-[#b9f27c]">
                 {money(latestWealth)}
               </p>
-              <p className="mt-2 text-xs text-white/40">USD · Billion</p>
+              <p className="mt-2 text-xs text-white/40">
+                USD · Billion
+              </p>
             </div>
 
             <div className="rounded-2xl border border-white/10 bg-white/[0.035] p-6">
-              <p className="text-xs text-white/50">آخرین رتبه در Econova</p>
-              <p className="mt-3 text-4xl font-black text-white">#8</p>
+              <p className="text-xs text-white/50">
+                آخرین رتبه در Econova
+              </p>
+              <p className="mt-3 text-4xl font-black text-white">
+                #8
+              </p>
               <p className="mt-2 text-xs text-white/40">
                 رتبه در آخرین مقایسه هم‌زمان
               </p>
             </div>
 
             <div className="rounded-2xl border border-white/10 bg-white/[0.035] p-6">
-              <p className="text-xs text-white/50">تاریخ آخرین ثبت</p>
+              <p className="text-xs text-white/50">
+                تاریخ آخرین ثبت
+              </p>
               <p className="mt-3 text-xl font-bold text-white">
                 {new Date(latestDate).toLocaleDateString("fa-IR")}
               </p>
@@ -421,16 +460,21 @@ export default async function WarrenBuffettPage() {
             <h3 className="text-lg font-bold">
               سابقه رتبه تاریخی در Econova
             </h3>
+
             <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
               {person.econovaRankHistory.map((item) => (
                 <div
                   key={item.year}
                   className="rounded-xl border border-white/10 bg-black/20 p-4"
                 >
-                  <p className="text-xs text-white/45">{item.year}</p>
+                  <p className="text-xs text-white/45">
+                    {item.year}
+                  </p>
+
                   <p className="mt-2 text-2xl font-black text-[#b9f27c]">
                     {item.rank ? `#${item.rank}` : "—"}
                   </p>
+
                   <p className="mt-2 text-[10px] leading-5 text-white/40">
                     {item.rank
                       ? `${item.netWorthBillions} میلیارد دلار`
@@ -439,6 +483,7 @@ export default async function WarrenBuffettPage() {
                 </div>
               ))}
             </div>
+
             <p className="mt-4 text-xs leading-6 text-white/40">
               رتبه سال ۲۰۲۶ بر اساس آخرین داده‌های هم‌زمان موجود در زمان
               حیات وارن بافت محاسبه شده است. برای سال‌هایی که داده تاریخی
@@ -459,14 +504,22 @@ export default async function WarrenBuffettPage() {
             <p className="text-sm leading-9 text-white/70">
               {person.summaryFa}
             </p>
+
             <div className="mt-6 grid gap-4 sm:grid-cols-2">
               <div className="rounded-xl bg-black/20 p-4">
                 <p className="text-xs text-white/40">زادگاه</p>
-                <p className="mt-2 font-semibold">اوماها، نبراسکا، آمریکا</p>
+                <p className="mt-2 font-semibold">
+                  اوماها، نبراسکا، آمریکا
+                </p>
               </div>
+
               <div className="rounded-xl bg-black/20 p-4">
-                <p className="text-xs text-white/40">تحصیلات برجسته</p>
-                <p className="mt-2 font-semibold">دانشگاه کلمبیا</p>
+                <p className="text-xs text-white/40">
+                  تحصیلات برجسته
+                </p>
+                <p className="mt-2 font-semibold">
+                  دانشگاه کلمبیا
+                </p>
               </div>
             </div>
           </div>
@@ -494,8 +547,15 @@ export default async function WarrenBuffettPage() {
                     INVESTMENT
                   </span>
                 </div>
-                <h3 className="mt-4 text-lg font-bold">{item.nameFa}</h3>
-                <p className="mt-1 text-xs text-white/45">{item.name}</p>
+
+                <h3 className="mt-4 text-lg font-bold">
+                  {item.nameFa}
+                </h3>
+
+                <p className="mt-1 text-xs text-white/45">
+                  {item.name}
+                </p>
+
                 <p className="mt-4 text-sm leading-7 text-white/60">
                   {item.descriptionFa}
                 </p>
@@ -518,10 +578,15 @@ export default async function WarrenBuffettPage() {
                 className="relative rounded-2xl border border-white/10 bg-white/[0.025] p-5"
               >
                 <span className="absolute -right-[31px] top-6 h-3 w-3 rounded-full border-2 border-[#b9f27c] bg-[#080b09]" />
+
                 <p className="text-xs font-bold text-[#b9f27c]">
                   {item.year}
                 </p>
-                <h3 className="mt-2 font-bold">{item.titleFa}</h3>
+
+                <h3 className="mt-2 font-bold">
+                  {item.titleFa}
+                </h3>
+
                 <p className="mt-3 text-sm leading-7 text-white/60">
                   {item.descriptionFa}
                 </p>
@@ -547,7 +612,11 @@ export default async function WarrenBuffettPage() {
                 <p className="text-xs font-bold text-[#b9f27c]">
                   {item.year}
                 </p>
-                <h3 className="mt-3 font-bold">{item.titleFa}</h3>
+
+                <h3 className="mt-3 font-bold">
+                  {item.titleFa}
+                </h3>
+
                 <p className="mt-3 text-sm leading-7 text-white/60">
                   {item.descriptionFa}
                 </p>
@@ -572,8 +641,12 @@ export default async function WarrenBuffettPage() {
                 <p className="text-sm font-bold text-[#b9f27c]">
                   {item.date}
                 </p>
+
                 <div>
-                  <h3 className="font-bold">{item.titleFa}</h3>
+                  <h3 className="font-bold">
+                    {item.titleFa}
+                  </h3>
+
                   <p className="mt-2 text-sm leading-7 text-white/55">
                     {item.descriptionFa}
                   </p>
@@ -589,12 +662,21 @@ export default async function WarrenBuffettPage() {
             eyebrow="ECONOMIC LEGACY"
             title="میراث اقتصادی وارن بافت"
           />
+
           <div className="rounded-3xl border border-[#b9f27c]/20 bg-gradient-to-br from-[#172219] to-[#0b0f0c] p-6 md:p-9">
             <div className="grid gap-4 md:grid-cols-2">
               {person.legacyFa.map((item, index) => (
-                <div key={index} className="flex gap-3 rounded-xl border border-white/10 bg-black/20 p-4">
-                  <span className="text-lg text-[#b9f27c]">✦</span>
-                  <p className="text-sm leading-7 text-white/75">{item}</p>
+                <div
+                  key={index}
+                  className="flex gap-3 rounded-xl border border-white/10 bg-black/20 p-4"
+                >
+                  <span className="text-lg text-[#b9f27c]">
+                    ✦
+                  </span>
+
+                  <p className="text-sm leading-7 text-white/75">
+                    {item}
+                  </p>
                 </div>
               ))}
             </div>
@@ -608,6 +690,7 @@ export default async function WarrenBuffettPage() {
             title="اسناد و منابع"
             subtitle="منابعی برای مطالعه بیشتر درباره زندگی و میراث وارن بافت."
           />
+
           <div className="grid gap-3 md:grid-cols-2">
             {person.sources.map((source) => (
               <a
@@ -620,7 +703,10 @@ export default async function WarrenBuffettPage() {
                 <span className="text-sm text-white/70 group-hover:text-white">
                   {source.labelFa}
                 </span>
-                <span className="shrink-0 text-[#b9f27c]">↗</span>
+
+                <span className="shrink-0 text-[#b9f27c]">
+                  ↗
+                </span>
               </a>
             ))}
           </div>
@@ -628,13 +714,18 @@ export default async function WarrenBuffettPage() {
 
         {/* FOOTER */}
         <footer className="mt-16 border-t border-white/10 pt-7 text-center">
-          <p className="text-sm font-bold tracking-[0.25em] text-[#b9f27c]">ECONOVA</p>
+          <p className="text-sm font-bold tracking-[0.25em] text-[#b9f27c]">
+            ECONOVA
+          </p>
+
           <p className="mt-3 text-xs text-white/40">
             Independent Wealth & Economic History Archive
           </p>
+
           <p className="mt-2 text-xs text-white/30">
             صفحه اختصاصی وارن بافت · آرشیو ویژه اکونوا
           </p>
+
           <a
             href="/historical-billionaires"
             className="mt-5 inline-block text-xs text-white/50 hover:text-[#b9f27c]"
@@ -646,6 +737,3 @@ export default async function WarrenBuffettPage() {
     </main>
   );
 }
-
-                  <p className="mt-2 text-sm leading-7 text-white/55">
-   
