@@ -73,8 +73,7 @@ export default async function HistoricalBillionaireProfile({
 
   if (!person) notFound();
 
-  const canonical =
-    `${SITE_URL}/historical-billionaires/${person.slug}`;
+  const canonical = `${SITE_URL}/historical-billionaires/${person.slug}`;
 
   const schema = {
     "@context": "https://schema.org",
@@ -116,7 +115,7 @@ export default async function HistoricalBillionaireProfile({
           </span>
         </div>
 
-        {/* Profile hero */}
+        {/* Profile Hero */}
         <section className="mb-12 overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-[#17251a] via-[#0d120e] to-[#080b09]">
           <div className="grid md:grid-cols-[320px_1fr]">
             <div className="relative min-h-[350px] bg-[#17251a] md:min-h-[440px]">
@@ -129,10 +128,12 @@ export default async function HistoricalBillionaireProfile({
                 sizes="(max-width: 768px) 100vw, 320px"
                 className="object-cover object-top"
               />
+
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-4">
                 <p className="text-xs text-gray-300">
                   {person.imageCredit}
                 </p>
+
                 <a
                   href={person.imageCreditUrl}
                   target="_blank"
@@ -169,12 +170,15 @@ export default async function HistoricalBillionaireProfile({
                 <span className="rounded-full border border-white/10 px-4 py-2 text-sm text-gray-300">
                   {person.nationality}
                 </span>
+
                 <span dir="rtl" className="rounded-full border border-white/10 px-4 py-2 text-sm text-gray-300">
                   {person.nationalityFa}
                 </span>
+
                 <span className="rounded-full border border-white/10 px-4 py-2 text-sm text-gray-300">
                   {person.company}
                 </span>
+
                 <span dir="rtl" className="rounded-full border border-white/10 px-4 py-2 text-sm text-gray-300">
                   {person.companyFa}
                 </span>
@@ -202,7 +206,7 @@ export default async function HistoricalBillionaireProfile({
           </div>
         </section>
 
-        {/* Life overview */}
+        {/* Life Overview */}
         <section className="mb-12">
           <h2 className="mb-5 text-2xl font-bold">
             اطلاعات زندگی | Life Overview
@@ -259,7 +263,7 @@ export default async function HistoricalBillionaireProfile({
           </div>
         </section>
 
-        {/* Economic legacy */}
+        {/* Economic Legacy */}
         <section className="mb-12">
           <h2 className="mb-6 text-2xl font-bold">
             میراث اقتصادی | Economic Legacy
@@ -274,6 +278,7 @@ export default async function HistoricalBillionaireProfile({
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#b9f27c]/10 text-sm font-bold text-[#b9f27c]">
                   {String(index + 1).padStart(2, "0")}
                 </span>
+
                 <p dir="rtl" className="text-sm leading-8 text-gray-200">
                   {item}
                 </p>
@@ -295,7 +300,6 @@ export default async function HistoricalBillionaireProfile({
           </div>
         </section>
 
-        
         {/* Investment Highlights */}
         <section className="mb-12">
           <h2 className="mb-6 text-2xl font-bold">
@@ -311,15 +315,19 @@ export default async function HistoricalBillionaireProfile({
                 <span className="text-sm font-bold text-[#b9f27c]">
                   {item.year}
                 </span>
+
                 <h3 className="mt-3 text-lg font-bold">
                   {item.name}
                 </h3>
+
                 <h4 dir="rtl" className="mt-2 text-base font-semibold text-[#b9f27c]">
                   {item.nameFa}
                 </h4>
+
                 <p dir="rtl" className="mt-4 text-sm leading-8 text-gray-300">
                   {item.descriptionFa}
                 </p>
+
                 <p className="mt-4 border-t border-white/10 pt-4 text-sm leading-7 text-gray-500">
                   {item.description}
                 </p>
@@ -343,15 +351,19 @@ export default async function HistoricalBillionaireProfile({
                 <span className="text-sm font-bold text-[#b9f27c]">
                   {item.year}
                 </span>
+
                 <h3 className="mt-2 text-lg font-bold">
                   {item.title}
                 </h3>
+
                 <h4 dir="rtl" className="mt-2 text-base font-semibold text-[#b9f27c]">
                   {item.titleFa}
                 </h4>
+
                 <p dir="rtl" className="mt-4 text-sm leading-8 text-gray-200">
                   {item.descriptionFa}
                 </p>
+
                 <p className="mt-3 text-sm leading-7 text-gray-500">
                   {item.description}
                 </p>
@@ -361,43 +373,118 @@ export default async function HistoricalBillionaireProfile({
         </section>
 
         {/* Wealth Journey */}
-        <section className="mb-12">
-          <h2 className="mb-6 text-2xl font-bold">
-            مسیر تاریخی ثروت | Wealth Journey
-          </h2>
+        <section className="mb-14">
+          <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="mb-2 text-xs font-semibold tracking-[0.25em] text-[#b9f27c]">
+                ECONOMIC HISTORY
+              </p>
 
-          <div className="relative space-y-5">
-            {person.wealthJourney.map((item, index) => (
-              <article
-                key={`${item.year}-${index}`}
-                className="rounded-2xl border border-white/10 bg-[#0d120e] p-6"
-              >
-                <div className="flex items-center gap-3">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#b9f27c]/10 text-sm font-bold text-[#b9f27c]">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <span className="text-sm font-bold text-[#b9f27c]">
-                    {item.year}
-                  </span>
-                </div>
+              <h2 className="text-2xl font-bold md:text-3xl">
+                مسیر تاریخی ثروت | Wealth Journey
+              </h2>
+            </div>
 
-                <h3 className="mt-4 text-lg font-bold">
-                  {item.title}
-                </h3>
-                <h4 dir="rtl" className="mt-2 text-base font-semibold text-[#b9f27c]">
-                  {item.titleFa}
-                </h4>
-                <p dir="rtl" className="mt-4 text-sm leading-8 text-gray-300">
-                  {item.descriptionFa}
+            <span className="rounded-full border border-[#b9f27c]/30 px-4 py-2 text-xs text-[#b9f27c]">
+              Historical Milestones
+            </span>
+          </div>
+
+          <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-[#142017] via-[#0d120e] to-[#080b09] p-5 md:p-8">
+            <div className="absolute right-0 top-0 h-40 w-40 rounded-full bg-[#b9f27c]/5 blur-3xl" />
+
+            <div className="relative mb-8 grid gap-4 sm:grid-cols-3">
+              <div className="rounded-2xl border border-white/10 bg-black/20 p-5">
+                <p className="text-xs text-gray-500">Career Begins</p>
+                <p className="mt-2 text-2xl font-bold text-[#b9f27c]">
+                  1950s
                 </p>
-                <p className="mt-3 text-sm leading-7 text-gray-500">
-                  {item.description}
+                <p dir="rtl" className="mt-2 text-sm text-gray-400">
+                  آغاز مسیر حرفه‌ای سرمایه‌گذاری
                 </p>
-              </article>
-            ))}
+              </div>
+
+              <div className="rounded-2xl border border-white/10 bg-black/20 p-5">
+                <p className="text-xs text-gray-500">Berkshire Era</p>
+                <p className="mt-2 text-2xl font-bold text-[#b9f27c]">
+                  1965
+                </p>
+                <p dir="rtl" className="mt-2 text-sm text-gray-400">
+                  آغاز دوران برکشایر هاتاوی
+                </p>
+              </div>
+
+              <div className="rounded-2xl border border-white/10 bg-black/20 p-5">
+                <p className="text-xs text-gray-500">Global Legacy</p>
+                <p className="mt-2 text-2xl font-bold text-[#b9f27c]">
+                  2020s
+                </p>
+                <p dir="rtl" className="mt-2 text-sm text-gray-400">
+                  تثبیت میراث جهانی سرمایه‌گذاری
+                </p>
+              </div>
+            </div>
+
+            <div className="mb-7 border-t border-white/10 pt-6">
+              <h3 className="text-lg font-bold text-white">
+                Key Wealth Milestones
+              </h3>
+
+              <p dir="rtl" className="mt-2 text-sm leading-7 text-gray-400">
+                نقاط عطف مهم در مسیر شکل‌گیری و توسعه ثروت وارن بافت
+              </p>
+            </div>
+
+            <div className="relative space-y-5">
+              <div className="absolute bottom-5 left-[19px] top-5 w-px bg-gradient-to-b from-[#b9f27c] via-[#b9f27c]/40 to-transparent" />
+
+              {person.wealthJourney.map((item, index) => (
+                <article
+                  key={`${item.year}-${index}`}
+                  className="relative rounded-2xl border border-white/10 bg-[#080d09]/80 p-5 pl-5 transition hover:border-[#b9f27c]/40 md:p-6"
+                >
+                  <div className="flex items-start gap-4">
+                    <div className="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#b9f27c]/50 bg-[#17251a] text-xs font-bold text-[#b9f27c]">
+                      {String(index + 1).padStart(2, "0")}
+                    </div>
+
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center gap-3">
+                        <span className="rounded-lg bg-[#b9f27c]/10 px-3 py-1 text-sm font-bold text-[#b9f27c]">
+                          {item.year}
+                        </span>
+
+                        <span className="text-xs text-gray-500">
+                          HISTORICAL MILESTONE
+                        </span>
+                      </div>
+
+                      <h3 className="mt-4 text-lg font-bold text-white">
+                        {item.title}
+                      </h3>
+
+                      <h4 dir="rtl" className="mt-2 text-base font-semibold text-[#b9f27c]">
+                        {item.titleFa}
+                      </h4>
+
+                      <p dir="rtl" className="mt-4 text-sm leading-8 text-gray-300">
+                        {item.descriptionFa}
+                      </p>
+
+                      <p className="mt-3 border-t border-white/10 pt-3 text-sm leading-7 text-gray-500">
+                        {item.description}
+                      </p>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+
+            <p dir="rtl" className="mt-7 rounded-xl border border-[#b9f27c]/20 bg-[#b9f27c]/5 p-4 text-xs leading-7 text-gray-400">
+              این نمودار نقاط عطف تاریخی را نمایش می‌دهد و نمودار عددی ارزش خالص دارایی‌ها نیست. برای نمایش ارقام ثروت، به داده‌های مستند و تاریخ‌دار نیاز داریم.
+            </p>
           </div>
         </section>
-        
 
         {/* Timeline */}
         <section className="mb-12">
@@ -415,6 +502,7 @@ export default async function HistoricalBillionaireProfile({
                   <span className="rounded-lg bg-[#b9f27c]/10 px-3 py-1 text-sm font-bold text-[#b9f27c]">
                     {event.date}
                   </span>
+
                   <h3 className="text-lg font-semibold">
                     {event.title}
                   </h3>
@@ -469,23 +557,4 @@ export default async function HistoricalBillionaireProfile({
               research purposes. Wealth estimates and estate valuations
               require separate dated documentation.
             </p>
-          </div>
-        </section>
-
-        <div className="border-t border-white/10 pt-8">
-          <Link
-            href="/historical-billionaires"
-            className="inline-flex rounded-xl border border-[#b9f27c]/40 px-5 py-3 text-sm text-[#b9f27c] transition hover:bg-[#b9f27c]/10"
-          >
-            ← بازگشت به آرشیو تاریخی
-          </Link>
-        </div>
-
-        <footer className="mt-16 border-t border-white/10 pt-6 text-center text-xs text-gray-600">
-          Econova · Historical Billionaires Archive
-          <p className="mt-2">آرشیو تاریخی میلیاردرهای اکونوا</p>
-        </footer>
-      </div>
-    </main>
-  );
-}
+          
