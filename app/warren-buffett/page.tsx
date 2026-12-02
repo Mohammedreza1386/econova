@@ -488,6 +488,73 @@ export default async function WarrenBuffettPage() {
             <WealthChart values={econovaHistory} />
           </div>
 
+          
+          {/* ECONOVA WEALTH PERFORMANCE */}
+          <div className="mt-5">
+            <SectionTitle
+              eyebrow="ECONOVA WEALTH ANALYSIS"
+              title="تحلیل عملکرد ثروت"
+              subtitle="محاسبات بر اساس اولین، آخرین و بیشترین رکورد ثبت‌شده در تاریخچه Econova."
+            />
+
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="rounded-2xl border border-white/10 bg-white/[0.025] p-5">
+                <p className="text-xs text-white/45">
+                  اولین رکورد موجود
+                </p>
+                <p className="mt-3 text-2xl font-black text-white">
+                  {firstHistory
+                    ? money(firstHistory.value)
+                    : "—"}
+                </p>
+                <p className="mt-2 text-xs text-white/40">
+                  {firstHistory
+                    ? new Date(firstHistory.date).toLocaleDateString("fa-IR")
+                    : "داده‌ای موجود نیست"}
+                </p>
+              </div>
+
+              <div className="rounded-2xl border border-white/10 bg-white/[0.025] p-5">
+                <p className="text-xs text-white/45">
+                  بیشترین ثروت ثبت‌شده
+                </p>
+                <p className="mt-3 text-2xl font-black text-[#b9f27c]">
+                  {peakHistory
+                    ? money(peakHistory.value)
+                    : "—"}
+                </p>
+                <p className="mt-2 text-xs text-white/40">
+                  {peakHistory
+                    ? new Date(peakHistory.date).toLocaleDateString("fa-IR")
+                    : "داده‌ای موجود نیست"}
+                </p>
+              </div>
+
+              <div className="rounded-2xl border border-white/10 bg-white/[0.025] p-5">
+                <p className="text-xs text-white/45">
+                  تغییر از اولین تا آخرین رکورد
+                </p>
+                <p className="mt-3 text-2xl font-black text-white">
+                  {historyChange !== null
+                    ? `${historyChange > 0 ? "+" : ""}${money(historyChange)}`
+                    : "—"}
+                </p>
+                <p className="mt-2 text-xs text-white/40">
+                  {historyChangePercent !== null
+                    ? `${historyChangePercent > 0 ? "+" : ""}${historyChangePercent.toFixed(2)}٪`
+                    : "داده کافی نیست"}
+                </p>
+              </div>
+            </div>
+
+            <p className="mt-4 text-xs leading-7 text-white/40">
+              این محاسبات صرفاً تغییرات رکوردهای موجود در تاریخچه Econova
+              را نشان می‌دهند و بیانگر بازده سرمایه‌گذاری یا تغییر قطعی
+              ارزش کل دارایی‌های شخص نیستند.
+            </p>
+          </div>
+          
+
           <div className="mt-5 rounded-2xl border border-white/10 bg-white/[0.025] p-5 md:p-7">
             <h3 className="text-lg font-bold">
               سابقه رتبه تاریخی در Econova
