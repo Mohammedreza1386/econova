@@ -776,6 +776,9 @@ export default async function HistoricalBillionaireProfile({
           </div>
 
           <WealthChart data={person.wealthHistory} />
+          <div className="mt-8">
+  <EconovaRankHistory data={person.econovaRankHistory} />
+</div>
         </section>
 
         <section className="mb-12">
