@@ -863,11 +863,14 @@ const [dailyTotalStatus, setDailyTotalStatus] = useState("در انتظار ثب
       });
       const newsData = Array.from(newsById.values());
 
-      const sorted = [...peopleData].sort(
-        (a, b) => Number(a.rank) - Number(b.rank)
-      );
+      const sorted = [...peopleData]
+  .sort((a, b) => Number(a.rank) - Number(b.rank))
+  .map((person, index) => ({
+    ...person,
+    rank: index + 1,
+  }));
 
-      setPeople(sorted);
+setPeople(sorted);
       setNews(newsData);
 
       if (sorted.length > 0) {
