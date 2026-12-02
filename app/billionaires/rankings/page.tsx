@@ -58,16 +58,24 @@ export default async function RankingsPage() {
     const payload = await response.json();
 
     initialPeople = Array.isArray(payload.billionaires)
-      ? payload.billionaires
-          .map((person: Billionaire) => ({
-            ...person,
-            industry: person.industry?.trim() || null,
-          }))
-          .sort(
-            (a: Billionaire, b: Billionaire) =>
-              Number(a.rank) - Number(b.rank)
-          )
-      : [];
+  ? payload.billionaires
+      .filter(
+        (person: Billionaire) =>
+          !/warren\s+buffett/i.test(person.name || "")
+      )
+      .map((person: Billionaire) => ({
+        ...person,
+        industry: person.industry?.trim() || null,
+      }))
+      .sort(
+        (a: Billionaire, b: Billionaire) =>
+          Number(a.rank) - Number(b.rank)
+      )
+      .map((person: Billionaire, index: number) => ({
+        ...person,
+        rank: index + 1,
+      }))
+  : [];
 
     initialNews = Array.isArray(payload.news)
       ? payload.news
