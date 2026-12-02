@@ -1674,6 +1674,55 @@ const previousRows = previousResponse as {
         </div>
       </section>
 
+            {/* WARREN BUFFETT HISTORICAL FEATURE */}
+      <section className="mx-auto mt-8 max-w-7xl px-4 sm:px-6">
+        <div className="overflow-hidden rounded-3xl border border-[#b9f27c]/25 bg-gradient-to-br from-[#17251a] via-[#0d120e] to-[#080b09] p-5 sm:p-7">
+          <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
+            <img
+              src="https://commons.wikimedia.org/wiki/Special:FilePath/Warren_Buffett_in_2010.jpg"
+              alt="Warren Buffett"
+              loading="lazy"
+              className="h-28 w-28 rounded-2xl border border-[#b9f27c]/20 object-cover sm:h-36 sm:w-36"
+            />
+
+            <div className="flex-1">
+              <p dir="ltr" className="text-[10px] font-bold tracking-[0.25em] text-[#b9f27c]">
+                ECONOVA HISTORICAL PROFILE
+              </p>
+
+              <h2 className="mt-2 text-2xl font-black text-white sm:text-3xl">
+                وارن بافت
+              </h2>
+
+              <p dir="ltr" className="mt-1 text-sm text-[#b9f27c]/80">
+                Warren Buffett · The Oracle of Omaha
+              </p>
+
+              <p className="mt-3 text-xs leading-7 text-white/60 sm:text-sm">
+                پرونده ویژه وارن بافت؛ تاریخچه ثروت، رتبه‌های ثبت‌شده
+                در Econova و میراث ماندگار او در دنیای سرمایه‌گذاری.
+              </p>
+
+              <div className="mt-5 flex flex-wrap gap-3">
+                <a
+                  href="/warren-buffett"
+                  className="rounded-xl bg-[#b9f27c] px-5 py-3 text-xs font-bold text-[#101610] transition hover:bg-[#d0ff9d]"
+                >
+                  صفحه اختصاصی وارن بافت ←
+                </a>
+
+                <a
+                  href="/historical-billionaires/warren-buffett"
+                  className="rounded-xl border border-white/15 px-5 py-3 text-xs font-semibold text-white/75 transition hover:border-[#b9f27c]/50 hover:text-[#b9f27c]"
+                >
+                  پرونده تاریخی
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="eco-stats-grid">
         <article className="eco-stat-card eco-stat-main">
           <span className="eco-stat-label">
