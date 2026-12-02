@@ -1427,6 +1427,31 @@ const [historyRange, setHistoryRange] =
         </div>
       </section>
 
+      
+<section className="wrap section" id="historical-billionaires">
+  <div className="news-panel">
+    <div style={{ display: "flex", alignItems: "center", gap: 17 }}>
+      <div className="news-symbol">♛</div>
+      <div>
+        <p className="eyebrow">ECONOVA HISTORICAL ARCHIVE</p>
+        <h2>میراث ثروت؛ آرشیو میلیاردرهای تاریخ</h2>
+        <p className="section-sub">
+          زندگی، مسیر ثروت، سرمایه‌گذاری‌ها، فعالیت‌های خیریه
+          و تاریخچه چهره‌های بزرگ اقتصادی جهان.
+        </p>
+      </div>
+    </div>
+
+    <a
+      href="/historical-billionaires"
+      className="btn btn-secondary"
+    >
+      ورود به آرشیو تاریخی ↗
+    </a>
+  </div>
+</section>
+      
+
       <section className="wrap section" id="news">
         <div className="news-panel">
           <div style={{ display: "flex", alignItems: "center", gap: 17 }}>
