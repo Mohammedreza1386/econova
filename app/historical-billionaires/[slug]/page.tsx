@@ -272,6 +272,120 @@ function WealthChart({
   );
 }
 
+
+function EconovaRankHistory({
+  data,
+}: {
+  data: {
+    year: string;
+    rank: number | null;
+    netWorthBillions: number | null;
+    recordedAt: string | null;
+    noteFa: string;
+  }[];
+}) {
+  if (!data || data.length === 0) {
+    return (
+      <div className="rounded-2xl border border-white/10 bg-[#0d120e] p-6">
+        <p dir="rtl" className="text-gray-400">
+          هنوز سابقه رتبه‌ای برای نمایش ثبت نشده است.
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-[#142017] via-[#0d120e] to-[#080b09] p-5 md:p-8">
+      <div className="mb-7">
+        <p className="text-xs font-semibold tracking-[0.2em] text-[#b9f27c]">
+          ECONOVA HISTORICAL RANKING
+        </p>
+
+        <h3 className="mt-2 text-2xl font-bold">
+          Econova Rank History
+        </h3>
+
+        <p dir="rtl" className="mt-2 text-sm leading-7 text-gray-400">
+          تاریخچه جایگاه وارن بافت در رتبه‌بندی داخلی ثروتمندان Econova
+        </p>
+      </div>
+
+      <div className="space-y-4">
+        {data.map((item) => (
+          <article
+            key={item.year}
+            className="rounded-2xl border border-white/10 bg-black/20 p-5"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <span className="text-lg font-bold text-white">
+                {item.year}
+              </span>
+
+              {item.rank !== null ? (
+                <span className="rounded-full border border-[#b9f27c]/40 bg-[#b9f27c]/10 px-4 py-2 text-lg font-bold text-[#b9f27c]">
+                  #{item.rank}
+                </span>
+              ) : (
+                <span className="rounded-full border border-white/10 px-4 py-2 text-sm text-gray-500">
+                  داده موجود نیست
+                </span>
+              )}
+            </div>
+
+            {item.rank !== null && (
+              <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                <div className="rounded-xl border border-white/10 bg-[#080d09] p-4">
+                  <p className="text-xs text-gray-500">
+                    Recorded Wealth
+                  </p>
+                  <p className="mt-2 text-xl font-bold text-[#b9f27c]">
+                    ${item.netWorthBillions?.toFixed(2)}B
+                  </p>
+                  <p dir="rtl" className="mt-1 text-xs text-gray-500">
+                    ثروت ثبت‌شده در اکونوا
+                  </p>
+                </div>
+
+                <div className="rounded-xl border border-white/10 bg-[#080d09] p-4">
+                  <p className="text-xs text-gray-500">
+                    Record Date
+                  </p>
+                  <p className="mt-2 text-sm font-semibold text-white">
+                    {item.recordedAt
+                      ? new Intl.DateTimeFormat("fa-IR", {
+                          dateStyle: "long",
+                          timeZone: "UTC",
+                        }).format(new Date(item.recordedAt))
+                      : "—"}
+                  </p>
+                  <p dir="rtl" className="mt-1 text-xs text-gray-500">
+                    تاریخ ثبت داده
+                  </p>
+                </div>
+              </div>
+            )}
+
+            <p dir="rtl" className="mt-4 text-sm leading-8 text-gray-400">
+              {item.noteFa}
+            </p>
+          </article>
+        ))}
+      </div>
+
+      <div className="mt-6 rounded-2xl border border-[#b9f27c]/20 bg-[#b9f27c]/5 p-5">
+        <p dir="rtl" className="text-sm leading-8 text-gray-300">
+          رتبه سال ۲۰۲۶ بر اساس مقایسه ثروت ثبت‌شده افراد در سوابق
+          Econova و در آخرین مقطع موجود از دوران زندگی وارن بافت
+          محاسبه شده است. این رتبه، رتبه رسمی Forbes یا Bloomberg نیست.
+          برای سال‌هایی که داده تاریخی در پایگاه اکونوا موجود نبوده،
+          رتبه‌ای نمایش داده نمی‌شود.
+        </p>
+      </div>
+    </div>
+  );
+}
+
+
 export default async function HistoricalBillionaireProfile({
   params,
 }: PageProps) {
