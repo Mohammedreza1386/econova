@@ -574,7 +574,7 @@ export default async function WarrenBuffettPage() {
                 </p>
                 <div>
                   <h3 className="font-bold">{item.titleFa}</h3>
-                  
+                  <p className="mt-2 text-sm leading-7 text-white/55">
                     {item.descriptionFa}
                   </p>
                 </div>
