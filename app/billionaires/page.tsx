@@ -172,6 +172,18 @@ export default async function BillionairesPage() {
           </nav>
         </header>
 
+        
+{/* HISTORICAL BILLIONAIRES LINK */}
+<div className="pt-3 text-right">
+  <Link
+    href="/historical-billionaires"
+    className="text-xs text-[#b9f27c]/75 transition hover:text-[#b9f27c] hover:underline"
+  >
+    آرشیو تاریخی میلیاردرها ↗
+  </Link>
+</div>
+        
+
         {/* HERO */}
 
         <section className="py-8 text-center sm:py-16">
