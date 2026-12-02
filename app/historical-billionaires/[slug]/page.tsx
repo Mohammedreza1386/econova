@@ -557,4 +557,10 @@ export default async function HistoricalBillionaireProfile({
               research purposes. Wealth estimates and estate valuations
               require separate dated documentation.
             </p>
+                      </div>
+        </section>
+      </div>
+    </main>
+  );
+}
           
