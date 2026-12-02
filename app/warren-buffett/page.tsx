@@ -573,6 +573,79 @@ export default async function WarrenBuffettPage() {
           </div>
         </section>
 
+        
+        {/* BERKSHIRE HATHAWAY */}
+        <section className="mt-14" id="berkshire-hathaway">
+          <SectionTitle
+            eyebrow="BERKSHIRE HATHAWAY"
+            title="امپراتوری اقتصادی برکشایر هاتاوی"
+            subtitle="بررسی شرکتی که تحت مدیریت وارن بافت به یکی از بزرگ‌ترین مجموعه‌های اقتصادی و سرمایه‌گذاری جهان تبدیل شد."
+          />
+
+          <div className="grid gap-4 md:grid-cols-3">
+            <article className="rounded-2xl border border-white/10 bg-white/[0.025] p-5">
+              <p className="text-xs font-bold text-[#b9f27c]">
+                1965 · TRANSFORMATION
+              </p>
+              <h3 className="mt-3 text-lg font-bold">
+                تحول ساختار شرکت
+              </h3>
+              <p className="mt-3 text-sm leading-7 text-white/60">
+                وارن بافت کنترل برکشایر هاتاوی را به دست گرفت و مسیر
+                تبدیل آن از یک شرکت نساجی به یک مجموعه سرمایه‌گذاری
+                و کسب‌وکارهای متنوع را آغاز کرد.
+              </p>
+            </article>
+
+            <article className="rounded-2xl border border-white/10 bg-white/[0.025] p-5">
+              <p className="text-xs font-bold text-[#b9f27c]">
+                INSURANCE · FLOAT
+              </p>
+              <h3 className="mt-3 text-lg font-bold">
+                مدل اقتصادی بیمه
+              </h3>
+              <p className="mt-3 text-sm leading-7 text-white/60">
+                فعالیت‌های بیمه‌ای و سرمایه حاصل از ذخایر بیمه،
+                یکی از پایه‌های مهم قدرت مالی برکشایر و توسعه
+                سرمایه‌گذاری‌های بلندمدت آن بود.
+              </p>
+            </article>
+
+            <article className="rounded-2xl border border-white/10 bg-white/[0.025] p-5">
+              <p className="text-xs font-bold text-[#b9f27c]">
+                LEADERSHIP · LEGACY
+              </p>
+              <h3 className="mt-3 text-lg font-bold">
+                انتقال مدیریت و میراث
+              </h3>
+              <p className="mt-3 text-sm leading-7 text-white/60">
+                پس از کناره‌گیری بافت از مدیریت اجرایی، گرگ ایبل
+                مسئولیت مدیرعاملی را بر عهده گرفت. ساختار مدیریتی
+                شرکت وارد مرحله جدیدی شد.
+              </p>
+            </article>
+          </div>
+
+          <div className="mt-5 rounded-2xl border border-[#b9f27c]/20 bg-[#b9f27c]/[0.04] p-5">
+            <h3 className="font-bold text-white">
+              مطالعه اسناد رسمی شرکت
+            </h3>
+            <p className="mt-2 text-sm leading-7 text-white/55">
+              برای بررسی عملکرد مالی، ساختار شرکت و تصمیم‌های
+              مدیریتی، گزارش‌های سالانه برکشایر هاتاوی را مطالعه کنید.
+            </p>
+            <a
+              href="https://www.berkshirehathaway.com/reports.html"
+              target="_blank"
+              rel="noreferrer"
+              className="mt-4 inline-block text-sm font-semibold text-[#b9f27c] hover:underline"
+            >
+              مشاهده گزارش‌های سالانه Berkshire Hathaway ↗
+            </a>
+          </div>
+        </section>
+        
+
         {/* WEALTH JOURNEY */}
         <section className="mt-14">
           <SectionTitle
