@@ -833,12 +833,17 @@ const [dailyTotalStatus, setDailyTotalStatus] = useState("در انتظار ثب
       const payload = await response.json();
 
       const peopleData: Billionaire[] = Array.isArray(payload.billionaires)
-  ? payload.billionaires.map((person) => ({
-      ...person,
-      industry:
-        person.industry?.trim() ||
-        inferIndustry(person),
-    }))
+  ? payload.billionaires
+      .filter(
+        (person) =>
+          !/warren\s+buffett/i.test(person.name || "")
+      )
+      .map((person) => ({
+        ...person,
+        industry:
+          person.industry?.trim() ||
+          inferIndustry(person),
+      }))
   : [];
 
       const endpointNews: BillionaireNews[] = Array.isArray(payload.news)
