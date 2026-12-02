@@ -574,6 +574,88 @@ export default async function WarrenBuffettPage() {
         </section>
 
         
+        {/* INVESTMENT PHILOSOPHY */}
+        <section className="mt-14" id="investment-philosophy">
+          <SectionTitle
+            eyebrow="INVESTMENT PHILOSOPHY"
+            title="فلسفه سرمایه‌گذاری وارن بافت"
+            subtitle="اصولی که رویکرد او را در انتخاب شرکت‌ها، ارزیابی ارزش و مدیریت سرمایه شکل دادند."
+          />
+
+          <div className="grid gap-4 md:grid-cols-2">
+            {[
+              {
+                number: "01",
+                title: "سرمایه‌گذاری ارزشی",
+                description:
+                  "تمرکز بر ارزش ذاتی کسب‌وکار و مقایسه آن با قیمتی که بازار برای سهام مطالبه می‌کند."
+              },
+              {
+                number: "02",
+                title: "حاشیه امنیت",
+                description:
+                  "توجه به فاصله میان ارزش برآوردشده یک شرکت و قیمت خرید، برای کاهش ریسک خطای تحلیل."
+              },
+              {
+                number: "03",
+                title: "مزیت رقابتی پایدار",
+                description:
+                  "جست‌وجوی شرکت‌هایی با برند قدرتمند، مزیت اقتصادی، وفاداری مشتریان یا موقعیت رقابتی ماندگار."
+              },
+              {
+                number: "04",
+                title: "مدیریت باکیفیت",
+                description:
+                  "ارزیابی صداقت، توانایی و تخصیص هوشمندانه سرمایه توسط مدیران شرکت."
+              },
+              {
+                number: "05",
+                title: "افق بلندمدت",
+                description:
+                  "ترجیح مالکیت بلندمدت کسب‌وکارهای باکیفیت به معامله‌گری کوتاه‌مدت و واکنش‌های هیجانی بازار."
+              },
+              {
+                number: "06",
+                title: "حوزه شایستگی",
+                description:
+                  "سرمایه‌گذاری در کسب‌وکارهایی که مدل اقتصادی و عوامل اصلی موفقیت آن‌ها قابل درک و ارزیابی باشند."
+              }
+            ].map((item) => (
+              <article
+                key={item.number}
+                className="rounded-2xl border border-white/10 bg-white/[0.025] p-5 transition hover:border-[#b9f27c]/30"
+              >
+                <div className="flex items-center gap-3">
+                  <span className="text-sm font-black text-[#b9f27c]">
+                    {item.number}
+                  </span>
+                  <h3 className="font-bold text-white">
+                    {item.title}
+                  </h3>
+                </div>
+
+                <p className="mt-4 text-sm leading-8 text-white/60">
+                  {item.description}
+                </p>
+              </article>
+            ))}
+          </div>
+
+          <div className="mt-5 rounded-2xl border border-[#b9f27c]/20 bg-[#b9f27c]/[0.04] p-5">
+            <p className="text-sm font-bold text-[#b9f27c]">
+              نگاه اکونوا
+            </p>
+            <p className="mt-3 text-sm leading-8 text-white/65">
+              رویکرد بافت بر تحلیل کسب‌وکار، انضباط در قیمت خرید،
+              کیفیت مدیریت و صبر در سرمایه‌گذاری استوار بود.
+              این اصول چارچوبی برای مطالعه تصمیم‌های تاریخی او
+              فراهم می‌کنند و به‌معنای تضمین سود در آینده نیستند.
+            </p>
+          </div>
+        </section>
+        
+
+        
         {/* BERKSHIRE HATHAWAY */}
         <section className="mt-14" id="berkshire-hathaway">
           <SectionTitle
