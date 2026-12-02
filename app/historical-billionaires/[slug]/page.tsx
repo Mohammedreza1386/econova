@@ -638,6 +638,42 @@ export default async function HistoricalBillionaireProfile({
   const person = getHistoricalBillionaire(slug);
 
   if (!person) notFound();
+  
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+
+let econovaWealthHistory: {
+  recordedAt: string;
+  valueUsdBillions: number;
+}[] = [];
+
+if (supabaseUrl && supabaseAnonKey) {
+  const supabase = createClient(
+    supabaseUrl,
+    supabaseAnonKey
+  );
+
+  const { data: wealthRows, error: wealthError } =
+    await supabase
+      .from("billionaire_wealth_history")
+      .select("recorded_at, net_worth_billions")
+      .ilike("billionaire_name", "%Warren%Buffett%")
+      .order("recorded_at", { ascending: true })
+      .limit(500);
+
+  if (wealthError) {
+    console.error(
+      "Econova historical wealth query failed:",
+      wealthError.message
+    );
+  } else {
+    econovaWealthHistory = (wealthRows ?? []).map((row) => ({
+      recordedAt: row.recorded_at,
+      valueUsdBillions: Number(row.net_worth_billions),
+    }));
+  }
+}
+  
 
   const canonical = `${SITE_URL}/historical-billionaires/${person.slug}`;
 
