@@ -717,6 +717,34 @@ if (supabaseUrl && supabaseAnonKey) {
           </span>
         </div>
 
+                {person.slug === "warren-buffett" && (
+          <section className="mb-8 rounded-2xl border border-[#b9f27c]/20 bg-gradient-to-r from-[#142017] to-[#0b100c] p-5 md:p-6">
+            <div className="flex flex-col items-start justify-between gap-5 md:flex-row md:items-center">
+              <div>
+                <p className="text-[10px] font-bold tracking-[0.25em] text-[#b9f27c]">
+                  ECONOVA SPECIAL PROFILE
+                </p>
+
+                <h2 className="mt-2 text-lg font-bold text-white">
+                  صفحه اختصاصی وارن بافت
+                </h2>
+
+                <p dir="rtl" className="mt-2 text-sm leading-7 text-white/55">
+                  زندگی، تاریخچه کامل ثروت در Econova و میراث اقتصادی
+                  وارن بافت را در پرونده ویژه او مشاهده کنید.
+                </p>
+              </div>
+
+              <Link
+                href="/warren-buffett"
+                className="shrink-0 rounded-xl border border-[#b9f27c]/35 bg-[#b9f27c]/10 px-5 py-3 text-sm font-bold text-[#b9f27c] transition hover:bg-[#b9f27c] hover:text-[#10170d]"
+              >
+                ورود به صفحه اختصاصی ←
+              </Link>
+            </div>
+          </section>
+        )}
+
         <section className="mb-12 overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-[#17251a] via-[#0d120e] to-[#080b09]">
           <div className="grid md:grid-cols-[320px_1fr]">
             <div className="relative min-h-[350px] bg-[#17251a] md:min-h-[440px]">
