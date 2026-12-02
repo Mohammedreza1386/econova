@@ -238,6 +238,29 @@ export default async function WarrenBuffettPage() {
       ? econovaHistory[econovaHistory.length - 1].date
       : "2026-12-01T21:15:00Z";
 
+  
+  const firstHistory =
+    econovaHistory.length > 0 ? econovaHistory[0] : null;
+
+  const peakHistory =
+    econovaHistory.length > 0
+      ? econovaHistory.reduce((peak, item) =>
+          item.value > peak.value ? item : peak
+        )
+      : null;
+
+  const historyChange =
+    firstHistory && econovaHistory.length > 0
+      ? econovaHistory[econovaHistory.length - 1].value -
+        firstHistory.value
+      : null;
+
+  const historyChangePercent =
+    firstHistory && firstHistory.value !== 0 && historyChange !== null
+      ? (historyChange / firstHistory.value) * 100
+      : null;
+  
+
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "Person",
