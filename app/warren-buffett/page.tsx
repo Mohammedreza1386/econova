@@ -653,6 +653,82 @@ export default async function WarrenBuffettPage() {
             </p>
           </div>
         </section>
+
+
+        {/* SHAREHOLDER LETTERS */}
+        <section className="mt-14" id="shareholder-letters">
+          <SectionTitle
+            eyebrow="SHAREHOLDER LETTERS & THOUGHTS"
+            title="نامه‌ها و دیدگاه‌های وارن بافت"
+            subtitle="آرشیوی برای مطالعه مستقیم تفکرات، تصمیم‌ها و تجربه‌های مدیریتی وارن بافت."
+          />
+
+          <div className="grid gap-4 md:grid-cols-2">
+            <article className="rounded-2xl border border-white/10 bg-white/[0.025] p-6">
+              <p className="text-xs font-bold text-[#b9f27c]">
+                1977–2024 · ANNUAL LETTERS
+              </p>
+
+              <h3 className="mt-3 text-xl font-bold">
+                نامه‌های سالانه سهام‌داران
+              </h3>
+
+              <p className="mt-3 text-sm leading-8 text-white/60">
+                مجموعه‌ای از نامه‌های سالانه که در آن‌ها وارن بافت
+                درباره عملکرد برکشایر، تصمیم‌های سرمایه‌گذاری،
+                اشتباهات، مدیریت ریسک و شرایط اقتصادی توضیح می‌دهد.
+              </p>
+
+              <a
+                href="https://www.berkshirehathaway.com/letters/letters.html"
+                target="_blank"
+                rel="noreferrer"
+                className="mt-5 inline-block text-sm font-bold text-[#b9f27c] hover:underline"
+              >
+                مشاهده آرشیو رسمی نامه‌ها ↗
+              </a>
+            </article>
+
+            <article className="rounded-2xl border border-white/10 bg-white/[0.025] p-6">
+              <p className="text-xs font-bold text-[#b9f27c]">
+                ANNUAL & INTERIM REPORTS
+              </p>
+
+              <h3 className="mt-3 text-xl font-bold">
+                گزارش‌های مالی برکشایر
+              </h3>
+
+              <p className="mt-3 text-sm leading-8 text-white/60">
+                گزارش‌های سالانه و میان‌دوره‌ای برای بررسی عملکرد
+                اقتصادی شرکت، ساختار کسب‌وکارها، دارایی‌ها،
+                بدهی‌ها و تصمیم‌های تخصیص سرمایه.
+              </p>
+
+              <a
+                href="https://www.berkshirehathaway.com/reports.html"
+                target="_blank"
+                rel="noreferrer"
+                className="mt-5 inline-block text-sm font-bold text-[#b9f27c] hover:underline"
+              >
+                مشاهده گزارش‌های رسمی ↗
+              </a>
+            </article>
+          </div>
+
+          <div className="mt-5 rounded-2xl border border-[#b9f27c]/20 bg-[#b9f27c]/[0.04] p-5">
+            <p className="text-sm font-bold text-[#b9f27c]">
+              تحلیل آرشیوی Econova
+            </p>
+
+            <p className="mt-3 text-sm leading-8 text-white/65">
+              نامه‌های سهام‌داران فرصتی برای بررسی سیر تحول
+              تفکر اقتصادی بافت در طول چند دهه هستند؛ از نحوه
+              ارزیابی کسب‌وکارها تا مدیریت سرمایه، مواجهه با
+              بحران‌ها و پذیرش اشتباهات.
+            </p>
+          </div>
+        </section>
+        
         
 
         
