@@ -1601,6 +1601,15 @@ const previousRows = previousResponse as {
 </a>
       </header>
 
+      <div className="mx-auto max-w-7xl px-4 pt-3 text-right sm:px-6">
+  <a
+    href="/historical-billionaires/warren-buffett"
+    className="text-xs text-[#b9f27c]/75 transition hover:text-[#b9f27c] hover:underline"
+  >
+    وارن بافت | آرشیو تاریخی میلیاردرها ↗
+  </a>
+</div>
+
       <section className="eco-hero" id="home">
         <div className="eco-hero-content">
           <span className="eco-eyebrow">
