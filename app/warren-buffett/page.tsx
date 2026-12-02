@@ -449,6 +449,15 @@ export default async function WarrenBuffettPage() {
             </div>
           </div>
 
+          <div className="mt-4 rounded-xl border border-[#b9f27c]/15 bg-[#b9f27c]/[0.04] p-4">
+  <p className="text-xs leading-7 text-white/55">
+    این رقم، آخرین برآورد ثبت‌شده در پایگاه Econova است
+    و با ارزش رسمی ترکه یا ارزیابی حقوقی نهایی دارایی‌های
+    وارن بافت یکسان نیست. ارقام منابع دیگر ممکن است به
+    دلیل تفاوت تاریخ و روش محاسبه متفاوت باشند.
+  </p>
+</div>
+
           <div className="mt-5 rounded-2xl border border-white/10 bg-white/[0.025] p-5 md:p-7">
             <h3 className="mb-5 text-lg font-bold">
               نمودار تاریخچه ثروت در Econova
