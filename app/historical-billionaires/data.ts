@@ -321,15 +321,44 @@ export const historicalBillionaires: HistoricalBillionaire[] = [
         descriptionFa:
           "عنوان عضو افتخاری هیئت امنای بنیاد گیتس را دریافت کرد."
       },
+     
+      {
+        date: "September 18, 2026",
+        title: "Chairman Emeritus",
+        titleFa: "انتقال به جایگاه رئیس بازنشسته هیئت‌مدیره",
+        description:
+          "Berkshire Hathaway announced that Buffett had become Chairman Emeritus, while remaining a member of the board. Howard G. Buffett became Chairman of the Board.",
+        descriptionFa:
+          "برکشایر هاتاوی اعلام کرد که وارن بافت به جایگاه رئیس بازنشسته هیئت‌مدیره منتقل شده و همچنان عضو هیئت‌مدیره باقی می‌ماند. هاوارد بافت رئیس هیئت‌مدیره شد."
+      },
+      {
+        date: "November 16, 2026",
+        title: "Major charitable share donations",
+        titleFa: "اهدای بزرگ سهام به بنیادهای خانوادگی",
+        description:
+          "Buffett announced the conversion and donation of 6,150 Berkshire Class A shares into 9,225,000 Class B shares for four family foundations.",
+        descriptionFa:
+          "بافت از تبدیل ۶٬۱۵۰ سهم کلاس A برکشایر به ۹٬۲۲۵٬۰۰۰ سهم کلاس B و اهدای آن‌ها به چهار بنیاد خانوادگی خبر داد."
+      },
+      {
+        date: "December 1, 2026",
+        title: "Passing at age 96",
+        titleFa: "درگذشت در ۹۶ سالگی",
+        description:
+          "Berkshire Hathaway officially announced the passing of Warren E. Buffett at the age of 96.",
+        descriptionFa:
+          "شرکت برکشایر هاتاوی رسماً درگذشت وارن ای. بافت را در سن ۹۶ سالگی اعلام کرد."
+      },
       {
         date: "2026",
-        title: "Historical archive",
-        titleFa: "ثبت در آرشیو تاریخی",
+        title: "Econova Historical Archive",
+        titleFa: "ثبت در آرشیو تاریخی اکونوا",
         description:
-          "Econova records his life, investments and economic legacy.",
+          "Econova preserves his life story, investment history and economic legacy in its historical archive.",
         descriptionFa:
-          "اکونوا زندگی، سرمایه‌گذاری‌ها و میراث اقتصادی او را در آرشیو تاریخی ثبت می‌کند."
+          "اکونوا زندگی، تاریخچه سرمایه‌گذاری‌ها و میراث اقتصادی او را در آرشیو تاریخی خود ثبت می‌کند."
       }
+
     ],
 
     sources: [
