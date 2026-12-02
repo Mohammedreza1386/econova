@@ -1,5 +1,6 @@
 
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getHistoricalBillionaire } from "../data";
@@ -23,23 +24,21 @@ export async function generateMetadata({
     };
   }
 
-  const title = `${person.name} Biography & Legacy | Econova`;
-  const description =
-    `Explore ${person.name}'s life, business achievements, ` +
-    `investment philosophy and historical economic legacy.`;
+  const title = `${person.nativeName} | ${person.name} - آرشیو تاریخی اکونوا`;
+  const description = person.summaryFa;
+  const url = `${SITE_URL}/historical-billionaires/${person.slug}`;
 
   return {
     title,
     description,
-    alternates: {
-      canonical: `${SITE_URL}/historical-billionaires/${person.slug}`,
-    },
+    alternates: { canonical: url },
     openGraph: {
       type: "profile",
       title,
       description,
       siteName: "Econova",
-      url: `${SITE_URL}/historical-billionaires/${person.slug}`,
+      url,
+      images: [{ url: person.imageUrl, alt: person.imageAlt }],
     },
     robots: {
       index: true,
@@ -53,14 +52,12 @@ export async function generateMetadata({
   };
 }
 
-function formatDate(value: string) {
+function formatDate(value: string, locale: string) {
   const date = new Date(`${value}T00:00:00`);
 
-  if (Number.isNaN(date.getTime())) {
-    return value;
-  }
+  if (Number.isNaN(date.getTime())) return value;
 
-  return new Intl.DateTimeFormat("en-US", {
+  return new Intl.DateTimeFormat(locale, {
     year: "numeric",
     month: "long",
     day: "numeric",
@@ -74,9 +71,7 @@ export default async function HistoricalBillionaireProfile({
   const { slug } = await params;
   const person = getHistoricalBillionaire(slug);
 
-  if (!person) {
-    notFound();
-  }
+  if (!person) notFound();
 
   const canonical =
     `${SITE_URL}/historical-billionaires/${person.slug}`;
@@ -90,6 +85,7 @@ export default async function HistoricalBillionaireProfile({
     deathDate: person.died,
     nationality: person.nationality,
     description: person.summary,
+    image: person.imageUrl,
     url: canonical,
     worksFor: {
       "@type": "Organization",
@@ -97,18 +93,13 @@ export default async function HistoricalBillionaireProfile({
     },
   };
 
-  const safeSchema = JSON.stringify(schema).replace(
-    /</g,
-    "\\u003c"
-  );
+  const safeSchema = JSON.stringify(schema).replace(/</g, "\\u003c");
 
   return (
     <main className="min-h-screen bg-[#070a08] text-white">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: safeSchema,
-        }}
+        dangerouslySetInnerHTML={{ __html: safeSchema }}
       />
 
       <div className="mx-auto max-w-6xl px-5 py-10 md:px-8 md:py-16">
@@ -117,7 +108,7 @@ export default async function HistoricalBillionaireProfile({
             href="/historical-billionaires"
             className="text-sm text-[#b9f27c] hover:text-white"
           >
-            ← Historical Billionaires
+            ← بازگشت به آرشیو تاریخی
           </Link>
 
           <span className="rounded-full border border-[#b9f27c]/30 px-4 py-2 text-xs tracking-wider text-[#b9f27c]">
@@ -125,109 +116,157 @@ export default async function HistoricalBillionaireProfile({
           </span>
         </div>
 
-        <section className="mb-12 overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-[#17251a] via-[#0d120e] to-[#080b09] p-7 md:p-12">
-          <div className="flex flex-col gap-8 md:flex-row md:items-center">
-            <div className="flex h-32 w-32 shrink-0 items-center justify-center rounded-3xl border border-[#b9f27c]/40 bg-[#b9f27c]/10 text-4xl font-bold text-[#b9f27c] md:h-40 md:w-40 md:text-5xl">
-              {person.name
-                .split(" ")
-                .map((part) => part[0])
-                .join("")
-                .slice(0, 2)}
+        {/* Profile hero */}
+        <section className="mb-12 overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-[#17251a] via-[#0d120e] to-[#080b09]">
+          <div className="grid md:grid-cols-[320px_1fr]">
+            <div className="relative min-h-[350px] bg-[#17251a] md:min-h-[440px]">
+              <Image
+                src={person.imageUrl}
+                alt={person.imageAlt}
+                fill
+                priority
+                unoptimized
+                sizes="(max-width: 768px) 100vw, 320px"
+                className="object-cover object-top"
+              />
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-4">
+                <p className="text-xs text-gray-300">
+                  {person.imageCredit}
+                </p>
+                <a
+                  href={person.imageCreditUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-1 inline-block text-xs text-[#b9f27c] hover:underline"
+                >
+                  مشاهده منبع تصویر
+                </a>
+              </div>
             </div>
 
-            <div className="min-w-0">
+            <div className="min-w-0 p-7 md:p-12">
               <p className="mb-3 text-xs font-semibold uppercase tracking-[0.3em] text-[#b9f27c]">
-                Historical Billionaire
+                Historical Billionaire · میلیاردر تاریخی
               </p>
 
               <h1 className="mb-3 text-4xl font-bold md:text-6xl">
                 {person.name}
               </h1>
 
-              <p className="mb-5 text-lg text-gray-400">
+              <p dir="rtl" className="mb-5 text-2xl text-gray-300">
                 {person.nativeName}
               </p>
 
-              <p className="text-sm leading-7 text-gray-300 md:text-base">
+              <p className="text-lg text-[#b9f27c]">
                 {person.epithet}
               </p>
 
-              <div className="mt-6 flex flex-wrap gap-3">
-                <span className="rounded-full border border-white/10 px-4 py-2 text-xs text-gray-300">
+              <p dir="rtl" className="mt-2 text-lg text-gray-300">
+                {person.epithetFa}
+              </p>
+
+              <div className="mt-7 flex flex-wrap gap-3">
+                <span className="rounded-full border border-white/10 px-4 py-2 text-sm text-gray-300">
                   {person.nationality}
                 </span>
-
-                <span className="rounded-full border border-white/10 px-4 py-2 text-xs text-gray-300">
+                <span dir="rtl" className="rounded-full border border-white/10 px-4 py-2 text-sm text-gray-300">
+                  {person.nationalityFa}
+                </span>
+                <span className="rounded-full border border-white/10 px-4 py-2 text-sm text-gray-300">
                   {person.company}
+                </span>
+                <span dir="rtl" className="rounded-full border border-white/10 px-4 py-2 text-sm text-gray-300">
+                  {person.companyFa}
                 </span>
               </div>
             </div>
           </div>
         </section>
 
+        {/* Biography */}
         <section className="mb-12">
           <h2 className="mb-5 text-2xl font-bold">
-            Biography
+            زندگی‌نامه | Biography
           </h2>
 
           <div className="rounded-2xl border border-white/10 bg-[#0d120e] p-6 md:p-8">
-            <p className="text-base leading-9 text-gray-300">
+            <p dir="rtl" className="text-base leading-9 text-gray-200">
+              {person.summaryFa}
+            </p>
+
+            <div className="my-6 border-t border-white/10" />
+
+            <p className="text-sm leading-8 text-gray-400">
               {person.summary}
             </p>
           </div>
         </section>
 
+        {/* Life overview */}
         <section className="mb-12">
           <h2 className="mb-5 text-2xl font-bold">
-            Life Overview
+            اطلاعات زندگی | Life Overview
           </h2>
 
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <div className="rounded-2xl border border-white/10 bg-[#0d120e] p-5">
-              <p className="mb-3 text-xs text-gray-500">
-                Date of Birth
+              <p className="mb-2 text-xs text-gray-500">
+                تاریخ تولد | Date of Birth
               </p>
-              <p className="text-lg font-semibold text-[#b9f27c]">
-                {formatDate(person.born)}
+              <p dir="rtl" className="text-lg font-semibold text-[#b9f27c]">
+                {formatDate(person.born, "fa-IR")}
               </p>
-            </div>
-
-            <div className="rounded-2xl border border-white/10 bg-[#0d120e] p-5">
-              <p className="mb-3 text-xs text-gray-500">
-                Date of Passing
-              </p>
-              <p className="text-lg font-semibold text-[#b9f27c]">
-                {formatDate(person.died)}
+              <p className="mt-1 text-xs text-gray-500">
+                {formatDate(person.born, "en-US")}
               </p>
             </div>
 
             <div className="rounded-2xl border border-white/10 bg-[#0d120e] p-5">
-              <p className="mb-3 text-xs text-gray-500">
-                Age
+              <p className="mb-2 text-xs text-gray-500">
+                تاریخ درگذشت | Date of Passing
+              </p>
+              <p dir="rtl" className="text-lg font-semibold text-[#b9f27c]">
+                {formatDate(person.died, "fa-IR")}
+              </p>
+              <p className="mt-1 text-xs text-gray-500">
+                {formatDate(person.died, "en-US")}
+              </p>
+            </div>
+
+            <div className="rounded-2xl border border-white/10 bg-[#0d120e] p-5">
+              <p className="mb-2 text-xs text-gray-500">
+                سن هنگام درگذشت | Age at Death
               </p>
               <p className="text-2xl font-bold text-white">
                 {person.ageAtDeath}
               </p>
+              <p dir="rtl" className="mt-1 text-xs text-gray-500">
+                سال
+              </p>
             </div>
 
             <div className="rounded-2xl border border-white/10 bg-[#0d120e] p-5">
-              <p className="mb-3 text-xs text-gray-500">
-                Main Company
+              <p className="mb-2 text-xs text-gray-500">
+                شرکت اصلی | Main Company
               </p>
               <p className="text-lg font-semibold text-white">
                 {person.company}
+              </p>
+              <p dir="rtl" className="mt-1 text-sm text-gray-400">
+                {person.companyFa}
               </p>
             </div>
           </div>
         </section>
 
+        {/* Economic legacy */}
         <section className="mb-12">
           <h2 className="mb-6 text-2xl font-bold">
-            Economic Legacy
+            میراث اقتصادی | Economic Legacy
           </h2>
 
           <div className="grid gap-4 md:grid-cols-2">
-            {person.legacy.map((item, index) => (
+            {person.legacyFa.map((item, index) => (
               <div
                 key={index}
                 className="flex gap-4 rounded-2xl border border-white/10 bg-[#0d120e] p-5"
@@ -235,8 +274,20 @@ export default async function HistoricalBillionaireProfile({
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#b9f27c]/10 text-sm font-bold text-[#b9f27c]">
                   {String(index + 1).padStart(2, "0")}
                 </span>
+                <p dir="rtl" className="text-sm leading-8 text-gray-200">
+                  {item}
+                </p>
+              </div>
+            ))}
+          </div>
 
-                <p className="text-sm leading-7 text-gray-300">
+          <div className="mt-5 grid gap-4 md:grid-cols-2">
+            {person.legacy.map((item, index) => (
+              <div
+                key={index}
+                className="rounded-2xl border border-white/10 bg-[#0d120e] p-5"
+              >
+                <p className="text-sm leading-7 text-gray-400">
                   {item}
                 </p>
               </div>
@@ -244,28 +295,36 @@ export default async function HistoricalBillionaireProfile({
           </div>
         </section>
 
+        {/* Timeline */}
         <section className="mb-12">
           <h2 className="mb-6 text-2xl font-bold">
-            Historical Timeline
+            خط زمانی زندگی | Historical Timeline
           </h2>
 
-          <div className="relative space-y-0 border-l border-[#b9f27c]/30 pl-6">
+          <div className="space-y-5">
             {person.timeline.map((event, index) => (
               <div
                 key={`${event.date}-${index}`}
-                className="relative pb-9 last:pb-0"
+                className="rounded-2xl border border-white/10 bg-[#0d120e] p-6"
               >
-                <span className="absolute -left-[31px] top-1 h-3 w-3 rounded-full border-2 border-[#b9f27c] bg-[#070a08]" />
+                <div className="mb-3 flex flex-wrap items-center gap-3">
+                  <span className="rounded-lg bg-[#b9f27c]/10 px-3 py-1 text-sm font-bold text-[#b9f27c]">
+                    {event.date}
+                  </span>
+                  <h3 className="text-lg font-semibold">
+                    {event.title}
+                  </h3>
+                </div>
 
-                <p className="mb-2 text-sm font-bold text-[#b9f27c]">
-                  {event.date}
+                <h4 dir="rtl" className="mb-3 text-lg font-semibold text-[#b9f27c]">
+                  {event.titleFa}
+                </h4>
+
+                <p dir="rtl" className="text-sm leading-8 text-gray-300">
+                  {event.descriptionFa}
                 </p>
 
-                <h3 className="mb-2 text-lg font-semibold">
-                  {event.title}
-                </h3>
-
-                <p className="text-sm leading-7 text-gray-400">
+                <p className="mt-3 border-t border-white/10 pt-3 text-sm leading-7 text-gray-500">
                   {event.description}
                 </p>
               </div>
@@ -273,9 +332,10 @@ export default async function HistoricalBillionaireProfile({
           </div>
         </section>
 
+        {/* Sources */}
         <section className="mb-12">
           <h2 className="mb-5 text-2xl font-bold">
-            Historical Sources
+            منابع تاریخی | Historical Sources
           </h2>
 
           <div className="rounded-2xl border border-white/10 bg-[#0d120e] p-6">
@@ -288,16 +348,22 @@ export default async function HistoricalBillionaireProfile({
                   rel="noopener noreferrer"
                   className="flex items-center justify-between gap-4 border-b border-white/10 pb-4 text-sm text-gray-300 transition last:border-0 last:pb-0 hover:text-[#b9f27c]"
                 >
-                  <span>{source.label}</span>
+                  <span dir="rtl">{source.labelFa}</span>
                   <span className="text-[#b9f27c]">↗</span>
                 </a>
               ))}
             </div>
 
-            <p className="mt-6 text-xs leading-6 text-gray-500">
-              Historical information is presented for educational
-              and research purposes. Wealth estimates and estate
-              valuations require separate dated documentation.
+            <p dir="rtl" className="mt-6 text-xs leading-7 text-gray-500">
+              اطلاعات تاریخی این صفحه با هدف آگاهی و پژوهش ارائه شده‌اند.
+              برآورد ثروت و ارزش دارایی‌های نهایی باید بر اساس اسناد مستقل و
+              تاریخ‌دار بررسی شوند.
+            </p>
+
+            <p className="mt-3 text-xs leading-6 text-gray-600">
+              Historical information is presented for educational and
+              research purposes. Wealth estimates and estate valuations
+              require separate dated documentation.
             </p>
           </div>
         </section>
@@ -307,12 +373,13 @@ export default async function HistoricalBillionaireProfile({
             href="/historical-billionaires"
             className="inline-flex rounded-xl border border-[#b9f27c]/40 px-5 py-3 text-sm text-[#b9f27c] transition hover:bg-[#b9f27c]/10"
           >
-            ← Back to Historical Archive
+            ← بازگشت به آرشیو تاریخی
           </Link>
         </div>
 
         <footer className="mt-16 border-t border-white/10 pt-6 text-center text-xs text-gray-600">
           Econova · Historical Billionaires Archive
+          <p className="mt-2">آرشیو تاریخی میلیاردرهای اکونوا</p>
         </footer>
       </div>
     </main>
