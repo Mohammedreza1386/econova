@@ -943,8 +943,15 @@ const [historyRange, setHistoryRange] =
             <a href="#gold">طلا و سکه</a>
             <a href="#history">نمودارها</a>
             <a href="#parsian">پارسیان</a>
-            <a href="/billionaires" className="nav-cta">میلیاردرها ↗</a>
-            <a href="/economies">اقتصادهای جهان</a>
+            <a href="/billionaires" className="nav-cta">
+  میلیاردرها ↗
+</a>
+<a href="/historical-billionaires">
+  آرشیو تاریخی میلیاردرها
+</a>
+<a href="/economies">
+  اقتصادهای جهان
+</a>
             <a href="#news">اخبار</a>
           </nav>
         </div>
