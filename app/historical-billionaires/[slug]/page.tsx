@@ -295,6 +295,110 @@ export default async function HistoricalBillionaireProfile({
           </div>
         </section>
 
+        
+        {/* Investment Highlights */}
+        <section className="mb-12">
+          <h2 className="mb-6 text-2xl font-bold">
+            سرمایه‌گذاری‌های شاخص | Major Investments
+          </h2>
+
+          <div className="grid gap-5 md:grid-cols-2">
+            {person.investments.map((item, index) => (
+              <article
+                key={`${item.year}-${index}`}
+                className="rounded-2xl border border-white/10 bg-[#0d120e] p-6 transition hover:border-[#b9f27c]/40"
+              >
+                <span className="text-sm font-bold text-[#b9f27c]">
+                  {item.year}
+                </span>
+                <h3 className="mt-3 text-lg font-bold">
+                  {item.name}
+                </h3>
+                <h4 dir="rtl" className="mt-2 text-base font-semibold text-[#b9f27c]">
+                  {item.nameFa}
+                </h4>
+                <p dir="rtl" className="mt-4 text-sm leading-8 text-gray-300">
+                  {item.descriptionFa}
+                </p>
+                <p className="mt-4 border-t border-white/10 pt-4 text-sm leading-7 text-gray-500">
+                  {item.description}
+                </p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* Philanthropy */}
+        <section className="mb-12">
+          <h2 className="mb-6 text-2xl font-bold">
+            فعالیت‌های خیریه | Philanthropy
+          </h2>
+
+          <div className="space-y-5">
+            {person.philanthropy.map((item, index) => (
+              <article
+                key={`${item.year}-${index}`}
+                className="rounded-2xl border border-[#b9f27c]/20 bg-gradient-to-br from-[#142017] to-[#0d120e] p-6"
+              >
+                <span className="text-sm font-bold text-[#b9f27c]">
+                  {item.year}
+                </span>
+                <h3 className="mt-2 text-lg font-bold">
+                  {item.title}
+                </h3>
+                <h4 dir="rtl" className="mt-2 text-base font-semibold text-[#b9f27c]">
+                  {item.titleFa}
+                </h4>
+                <p dir="rtl" className="mt-4 text-sm leading-8 text-gray-200">
+                  {item.descriptionFa}
+                </p>
+                <p className="mt-3 text-sm leading-7 text-gray-500">
+                  {item.description}
+                </p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* Wealth Journey */}
+        <section className="mb-12">
+          <h2 className="mb-6 text-2xl font-bold">
+            مسیر تاریخی ثروت | Wealth Journey
+          </h2>
+
+          <div className="relative space-y-5">
+            {person.wealthJourney.map((item, index) => (
+              <article
+                key={`${item.year}-${index}`}
+                className="rounded-2xl border border-white/10 bg-[#0d120e] p-6"
+              >
+                <div className="flex items-center gap-3">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#b9f27c]/10 text-sm font-bold text-[#b9f27c]">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span className="text-sm font-bold text-[#b9f27c]">
+                    {item.year}
+                  </span>
+                </div>
+
+                <h3 className="mt-4 text-lg font-bold">
+                  {item.title}
+                </h3>
+                <h4 dir="rtl" className="mt-2 text-base font-semibold text-[#b9f27c]">
+                  {item.titleFa}
+                </h4>
+                <p dir="rtl" className="mt-4 text-sm leading-8 text-gray-300">
+                  {item.descriptionFa}
+                </p>
+                <p className="mt-3 text-sm leading-7 text-gray-500">
+                  {item.description}
+                </p>
+              </article>
+            ))}
+          </div>
+        </section>
+        
+
         {/* Timeline */}
         <section className="mb-12">
           <h2 className="mb-6 text-2xl font-bold">
